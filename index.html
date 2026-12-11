@@ -3,109 +3,377 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skyler Nagengast - Cybersecurity Portfolio</title>
-<meta name="description" content="Portfolio of Skyler Nagengast: detection, digital forensics, and incident response work, with the evidence behind each project.">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Skyler Nagengast (EchoRN) - Cybersecurity and Digital Forensics portfolio. Detection, incident response, digital forensics, and Google Cloud security projects, with certifications and training. Kansas, remote available.">
+<!-- EDIT: Browser tab title is on the next line. -->
+<title>Skyler Nagengast (EchoRN) - Cybersecurity x Digital Forensics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0D1B2A; color: #E6EDF3; font-family: 'Inter', Arial, sans-serif; line-height: 1.6; overflow-x: hidden; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 56px; }
+  a { color: #22D3EE; }
+  /* Navigation */
+  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid #21262D; }
+  .wordmark { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: #E6EDF3; text-decoration: none; letter-spacing: 1px; }
+  .wordmark span { color: #00D4FF; }
+  .navlinks { display: flex; flex-wrap: wrap; gap: 16px; }
+  .navlinks a { color: #8B949E; text-decoration: none; font-family: 'Source Code Pro', monospace; font-size: 13px; }
+  .navlinks a:hover { color: #22D3EE; }
+  /* Hero */
+  header { padding: 52px 0 34px; border-bottom: 1px solid #21262D; }
+  .badge { display: inline-block; font-family: 'Source Code Pro', monospace; font-size: 13px; color: #22D3EE; border: 1px solid #22D3EE; border-radius: 999px; padding: 4px 14px; letter-spacing: 2px; }
+  .online { display: block; font-family: 'Source Code Pro', monospace; font-size: 13px; color: #8B949E; margin-top: 14px; letter-spacing: 1px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 46px; line-height: 1.12; margin: 18px 0 8px; }
+  h1 .cyan { color: #00D4FF; }
+  h1 .coral { color: #FF6B8A; }
+  .name-line { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #E6EDF3; }
+  .sub { font-size: 18px; color: #C9D1D9; max-width: 760px; margin-top: 12px; }
+  .strip { font-family: 'Source Code Pro', monospace; font-size: 12.5px; color: #22D3EE; border: 1px solid #21262D; background: #122639; border-radius: 8px; padding: 10px 14px; margin-top: 22px; line-height: 1.7; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-block; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600; padding: 11px 22px; border-radius: 8px; font-size: 16px; }
+  .btn-primary { background: #00D4FF; color: #0D1B2A; }
+  .btn-ghost { border: 1px solid #22D3EE; color: #22D3EE; background: transparent; }
+  /* Sections */
+  section { padding: 38px 0 6px; }
+  .num { font-family: 'Source Code Pro', monospace; color: #FF6B8A; font-size: 14px; letter-spacing: 2px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; margin: 6px 0 14px; }
+  h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; margin-bottom: 8px; }
+  p { margin-bottom: 12px; color: #C9D1D9; }
+  ul { margin: 0 0 12px 20px; color: #C9D1D9; }
+  li { margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: #122639; border: 1px solid #21262D; border-radius: 10px; padding: 18px; }
+  .card p { font-size: 15px; }
+  .chip { display: inline-block; font-family: 'Source Code Pro', monospace; font-size: 12px; border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+  .building { color: #0D1117; background: #22D3EE; }
+  .planned { color: #0D1B2A; background: #FF6B8A; }
+  .progress { color: #E6EDF3; background: #30363D; }
+  .card a { font-family: 'Source Code Pro', monospace; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+  th, td { border: 1px solid #21262D; padding: 10px; text-align: left; font-size: 15px; }
+  th { background: #122639; font-family: 'Space Grotesk', sans-serif; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .swatch { border: 1px solid #21262D; border-radius: 10px; overflow: hidden; }
+  .swatch-color { height: 56px; }
+  .swatch-label { background: #122639; padding: 8px 10px; font-family: 'Source Code Pro', monospace; font-size: 13px; color: #C9D1D9; }
+
+  /* Ticker */
+  .ticker { overflow: hidden; border-top: 1px solid #21262D; border-bottom: 1px solid #21262D; margin-top: 26px; white-space: nowrap; }
+  .ticker-track { display: inline-block; padding: 10px 0; font-family: 'Source Code Pro', monospace; font-size: 13px; color: #00D4FF; letter-spacing: 1px; animation: tick 36s linear infinite; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* Terminal */
+  .terminal { background: #08131F; border: 1px solid #21262D; border-radius: 10px; padding: 18px; font-family: 'Source Code Pro', monospace; font-size: 14px; }
+  .terminal .prompt { color: #FF6B8A; }
+  .terminal .repo { margin: 10px 0; }
+  .terminal .repo a { color: #00D4FF; text-decoration: none; font-weight: 600; }
+  .terminal .meta { color: #8B949E; font-size: 13px; }
+  /* Checklist */
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { background: #122639; border: 1px solid #21262D; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+  .checklist label { cursor: pointer; color: #C9D1D9; }
+  .check-count { font-family: 'Source Code Pro', monospace; color: #00D4FF; }
+  .swatch { cursor: pointer; }
+  .swatch-label .copied { color: #00D4FF; }
+  footer { border-top: 1px solid #21262D; margin-top: 42px; padding-top: 20px; font-family: 'Source Code Pro', monospace; font-size: 13px; color: #8B949E; }
+  footer a { color: #22D3EE; }
+  @media (max-width: 640px) {
+    h1 { font-size: 34px; }
+    .name-line { font-size: 19px; }
+    header { padding: 36px 0 26px; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">SN<span class="accent">.</span></a>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#building">Building</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<div class="wrap">
+
+<!-- ================= SECTION: Navigation ================= -->
+<!-- EDIT: Nav links point to the section ids below. The wordmark text is EchoRN. -->
+<nav>
+  <a class="wordmark" href="#top">Echo<span>RN</span></a>
+  <div class="navlinks">
+    <a href="#about">01 About</a>
+    <a href="#portfolio">02 Portfolio</a>
+    <a href="#github">03 GitHub</a>
+    <a href="#projects">04 Projects</a>
+    <a href="#certifications">05 Certifications</a>
+    <a href="#opportunities">06 Opportunities</a>
+    <a href="#resume">07 Resume</a>
+    <a href="#brand">08 Brand Kit</a>
   </div>
+</nav>
+
+<!-- ================= SECTION: Hero ================= -->
+<!-- EDIT: Name is in the name-line line. Headline is in the h1 lines. Value statement is in the p class sub line. -->
+<header id="top">
+  <span class="badge">SYSTEM SECURE</span>
+  <span class="online">ONLINE&nbsp;&nbsp;EchoRN // FIELD OPERATIVE</span>
+  <p class="name-line" style="margin-top:20px;">Skyler Nagengast</p>
+  <h1>Cybersecurity <span class="cyan">x</span><br><span class="coral">Digital Forensics</span></h1>
+  <p class="sub">Incident handler and digital forensics graduate building detection and incident response projects in the open, backed by four years of AI data classification and quality assurance work where accuracy at scale was the job.</p>
+  <!-- EDIT: Credential strip. Only credentials actually held belong on this line. -->
+  <p class="strip">B.S. DIGITAL FORENSICS CONCENTRATION - GSEC - GCIH - CISCO CYBEROPS ASSOCIATE - GOOGLE CLOUD PCSE - WiCyS MEMBER</p>
+  <div class="buttons">
+    <a class="btn btn-primary" href="#projects">View Projects</a>
+    <a class="btn btn-ghost" href="https://github.com/EchoRN0">GitHub</a>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 </header>
 
-<main id="top">
-  <section class="hero wrap">
-    <p class="kicker">01 / Cybersecurity Portfolio</p>
-    <h1>Skyler Nagengast</h1>
-    <p class="role">Cybersecurity Engineer <span class="accent">|</span> Threat Analyst <span class="accent">|</span> Incident Response</p>
-    <p class="lede">I work on detection, digital forensics, and incident response. This site collects the work that proves it: each project states what was built, what evidence supports it, and what is still in progress.</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="#projects">See the projects</a>
-      <a class="btn" href="https://github.com/EchoRN0/cybersecurity-home-lab">Home lab on GitHub</a>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><strong>4</strong><span>Certifications: GSEC, GCIH, CyberOps, PCSE</span></div>
-      <div class="stat"><strong>80</strong><span>TryHackMe rooms completed, top 6%</span></div>
-      <div class="stat"><strong>20</strong><span>SOC and DFIR rooms completed</span></div>
-      <div class="stat"><strong>2021</strong><span>B.S. Digital Forensics concentration</span></div>
-    </div>
-    <p class="asof">TryHackMe figures as of Dec 6, 2026. Profile: <a href="https://tryhackme.com/p/Echorn">tryhackme.com/p/Echorn</a></p>
-  </section>
+<!-- ================= SECTION: 01 About ================= -->
+<section id="about">
+  <div class="num">01 // ABOUT</div>
+  <h2>About</h2>
+  <p>I hold a B.S. in Justice Administration (concentration in Digital Forensics) from DeVry University (2021), and I am a member of Women in CyberSecurity (WiCyS) since 2022. My work background is AI data classification and quality assurance work at scale, over four years, where the job was getting large volumes of data classified correctly and catching errors before they moved on.</p>
+  <p>That background points in one direction: find the evidence, check it twice, and write down what it actually shows. I am now building the projects on this page to show detection and incident response work with real files, real rules, and results a reader can check.</p>
 
-  <section id="projects" class="wrap section">
-    <p class="kicker">02 / Featured Projects</p>
-    <h2>Work, with the evidence attached</h2>
-    <div class="cards">
-      <article class="card">
-        <p class="card-tag">Detection - In Progress - 2026</p>
-        <h3>One Rule, Four Languages</h3>
-        <p>One detection written in Sigma, SPL, KQL, and YARA-L, each version tested against lab telemetry. A language is claimed only when its tested rule is posted.</p>
-        <a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/detection-language-program">View the project</a>
-      </article>
-      <article class="card">
-        <p class="card-tag coral">Honeypot - In Progress - 2026</p>
-        <h3>Cowrie SSH Honeypot</h3>
-        <p>An SSH honeypot on a disposable cloud host, logging who connects, what credentials they try, and what they run. Kept off the home network by design.</p>
-        <a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/cowrie-honeypot">View the project</a>
-      </article>
-      <article class="card">
-        <p class="card-tag">DFIR - Rooms Completed</p>
-        <h3>SOC and DFIR Room Work</h3>
-        <p>20 completed TryHackMe rooms in SOC and DFIR areas. Write-ups show the reasoning: search logs by shape, filter in stages, cross-check a second artifact.</p>
-        <a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/tryhackme-soc-dfir">View the write-ups</a>
-      </article>
-      <article class="card">
-        <p class="card-tag coral">Lab - Active</p>
-        <h3>Isolated Home Lab</h3>
-        <p>A VMware lab on an isolated segment for detection, forensics, and packet capture work. Network-facing projects run in the lab or on disposable cloud hosts, never bridged home.</p>
-        <a href="https://github.com/EchoRN0/cybersecurity-home-lab">View the lab space</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="credentials" class="wrap section">
-    <p class="kicker">03 / Credentials</p>
-    <h2>Certifications and education</h2>
-    <div class="cred-grid">
-      <div class="cred"><strong>GSEC</strong><span>GIAC Security Essentials - Nov 2021</span></div>
-      <div class="cred"><strong>GCIH</strong><span>GIAC Certified Incident Handler - Aug 2022</span></div>
-      <div class="cred"><strong>CyberOps</strong><span>Cisco CyberOps Associate - Jun 2024</span></div>
-      <div class="cred"><strong>PCSE</strong><span>Google Cloud Professional Cloud Security Engineer - Dec 2024</span></div>
-    </div>
-    <p class="note">Education: B.S. Justice Administration, concentration in Digital Forensics, DeVry University, 2021. Member, Women in CyberSecurity (WiCyS), since 2022.</p>
-    <p class="note">Training: SANS SEC560 Enterprise Penetration Testing, OnDemand, completed Apr 26, 2023. That is a training course; I did not sit the GPEN exam and do not list it as a certification.</p>
-  </section>
-
-  <section id="building" class="wrap section">
-    <p class="kicker">04 / Building Now</p>
-    <h2>Named honestly, as in progress</h2>
-    <ul class="building-list">
-      <li><strong>Detection languages</strong> - Sigma, SPL, KQL, YARA-L. In Building until each rule is tested and the evidence is posted.</li>
-      <li><strong>Python and binary reading</strong> - practised through lab and challenge work.</li>
-      <li><strong>Reverse engineering fundamentals</strong> - growing out of forensics and packet capture work, a favourite area.</li>
-    </ul>
-  </section>
-
-  <section id="contact" class="wrap section contact">
-    <p class="kicker">05 / Contact</p>
-    <h2>See the work, then talk</h2>
-    <p>GitHub: <a href="https://github.com/EchoRN0">github.com/EchoRN0</a><br>
-    TryHackMe: <a href="https://tryhackme.com/p/Echorn">tryhackme.com/p/Echorn</a><br>
-    Lab and projects: <a href="https://github.com/EchoRN0/cybersecurity-home-lab">github.com/EchoRN0/cybersecurity-home-lab</a></p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>Skyler Nagengast - Cybersecurity Portfolio. Project statuses on this page match the evidence in the linked repositories.</p>
+  <div class="card" style="margin-top:16px;">
+    <h3>Brand Story</h3>
+    <p>EchoRN was born from a simple truth: the best investigators do not just look for problems, they diagnose them. Years in healthcare operations, managing physician offices, coordinating anesthesia teams, and transcribing surgical records, built the same habits this work runs on: triage what matters, check the evidence, record it exactly.</p>
+    <p>The RN in EchoRN is not a nursing credential. It is a methodology: triage threats, diagnose vulnerabilities, and treat networks with systematic rigor.</p>
   </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Proven</h3>
+      <ul>
+        <li>GIAC Security Essentials (GSEC), Nov 2021</li>
+        <li>GIAC Certified Incident Handler (GCIH), Aug 2022</li>
+        <li>Cisco CyberOps Associate, Jun 2024</li>
+        <li>Google Cloud Professional Cloud Security Engineer (PCSE), Dec 2024</li>
+        <li>B.S. in Justice Administration (concentration in Digital Forensics), DeVry University, 2021</li>
+        <li>AI data classification and quality assurance work at scale, 4 years</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Building</h3>
+      <ul>
+        <li>Detection rules in Sigma, SPL, KQL, and YARA-L. Evidence: PENDING</li>
+        <li>Wazuh home SOC on an isolated VMware lab network. Evidence: PENDING</li>
+        <li>Cowrie honeypot on an isolated cloud host, planned. Evidence: PENDING</li>
+        <li>SOC investigation writeups and CTF writeups, in progress</li>
+        <li>Google Cloud PCSE renewal, due before Dec 30, 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION: 02 Portfolio ================= -->
+<section id="portfolio">
+  <div class="num">02 // PORTFOLIO</div>
+  <h2>Portfolio</h2>
+  <p>Four areas of work. Each card states what it covers in plain terms.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Detection and Incident Response</h3>
+      <p>Writing detection rules, testing them against lab activity, and working incidents in the order a responder uses: find it, contain it, record it, close it.</p>
+    </div>
+    <div class="card">
+      <h3>Digital Forensics</h3>
+      <p>Evidence handling and investigation from a degree concentration in digital forensics: disk and log work, timelines, and notes that show each step.</p>
+    </div>
+    <div class="card">
+      <h3>Cloud Security - Google Cloud</h3>
+      <p>Google Cloud security, covered by the PCSE certification held since Dec 2024 and the renewal study notes in the projects below.</p>
+    </div>
+    <div class="card">
+      <h3>AI Data Classification and QA</h3>
+      <p>Four years of classification and quality assurance work at scale: labeling data, checking other work for errors, and holding a set accuracy standard.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= SECTION: 03 GitHub ================= -->
+<section id="github">
+  <div class="num">03 // GITHUB</div>
+  <h2>GitHub Portfolio</h2>
+  <p>Live projects, pulled from GitHub as you read this. Click any repo to explore the work behind it.</p>
+  <div class="terminal">
+    <div><span class="prompt">EchoRN0@github:~$</span> ls -la repos/</div>
+    <div id="repoList"><p class="meta">Fetching repositories...</p></div>
+  </div>
+</section>
+
+<!-- ================= SECTION: 04 Projects ================= -->
+<!-- To link a card to its repo, replace the profile link on that card with the repo link. -->
+<section id="projects">
+  <div class="num">04 // PROJECTS</div>
+  <h2>Projects</h2>
+  <p>Six projects, each with its current status. No project on this page claims results. Where results will go, the card says Evidence: PENDING.</p>
+  <div class="grid">
+    <!-- EDIT PROJECT CARD: title, status chip, description, and link for each card. -->
+    <div class="card"><span class="chip building">Building</span><h3>Detection Language Program</h3><p>One Rule, Four Languages. One detection written in Sigma, SPL, KQL, and YARA-L, tested in a lab. Evidence: PENDING.</p><a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/detection-language-program">View on GitHub</a></div>
+    <div class="card"><span class="chip building">Building</span><h3>$0 HomeLab - Wazuh Home SOC</h3><p>A Wazuh home SOC in VMware on an isolated host-only network, built with no paid cloud services. Evidence: PENDING.</p><a href="https://github.com/EchoRN0/cybersecurity-home-lab">View on GitHub</a></div>
+    <div class="card"><span class="chip building">Building</span><h3>Cowrie Honeypot Observatory</h3><p>A Cowrie honeypot on a disposable cloud host, set up to record attacker activity safely. Never on a home network. Status: In Progress - 2026.</p><a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/cowrie-honeypot">View on GitHub</a></div>
+    <div class="card"><span class="chip progress">In progress</span><h3>TryHackMe Investigations</h3><p>SOC room writeups from TryHackMe, where I use the handle Echorn. Each writeup covers the evidence, the steps, and the finding.</p><a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/tryhackme-soc-dfir">View on GitHub</a></div>
+    <div class="card"><span class="chip progress">In progress</span><h3>CTF Arsenal and Writeups</h3><p>Notes and writeups from capture the flag practice, kept for defensive study. Each entry ends with how the attack is detected or stopped.</p><a href="https://github.com/EchoRN0/cybersecurity-home-lab/tree/main/projects/tryhackme-soc-dfir">View on GitHub</a></div>
+    <div class="card"><span class="chip progress">In progress</span><h3>Cloud Security Notes - PCSE Renewal</h3><p>Study notes by exam domain for the Google Cloud PCSE renewal, due before Dec 30, 2026.</p><a href="https://github.com/EchoRN0">View on GitHub</a></div>
+  </div>
+  <p style="margin-top:16px;">Full profile: <a href="https://github.com/EchoRN0">github.com/EchoRN0</a></p>
+</section>
+
+<!-- ================= SECTION: 04 Certifications and Training ================= -->
+<section id="certifications">
+  <div class="num">05 // CERTIFICATIONS AND TRAINING</div>
+  <h2>Certifications and Training</h2>
+  <table>
+    <tr><th>Certification</th><th>Full Name</th><th>Date</th></tr>
+    <tr><td>GSEC</td><td>GIAC Security Essentials</td><td>Nov 2021</td></tr>
+    <tr><td>GCIH</td><td>GIAC Certified Incident Handler</td><td>Aug 2022</td></tr>
+    <tr><td>Cisco CyberOps Associate</td><td>Cisco CyberOps Associate</td><td>Jun 2024</td></tr>
+    <tr><td>PCSE</td><td>Google Cloud Professional Cloud Security Engineer</td><td>Dec 2024</td></tr>
+  </table>
+  <p>Education: B.S. in Justice Administration (concentration in Digital Forensics), DeVry University, 2021.</p>
+  <p>Membership: Women in CyberSecurity (WiCyS), member since 2022.</p>
+  <h3 style="margin-top:20px;">Training</h3>
+  <p>Training is listed apart from certifications. A course taken is not a certification held.</p>
+  <ul>
+    <li>SANS SEC560: Enterprise Penetration Testing, course completed Apr 2023 (GPEN certification exam not taken)</li>
+    <li>Cyber Competency Builder, Cohort 3, Web App Jr Analyst course, WiCyS and Just Hacking Training, in progress</li>
+    <li>TryHackMe Jr Penetration Tester path, in progress</li>
+  </ul>
+</section>
+
+<!-- ================= SECTION: 05 Open to Opportunities ================= -->
+<!-- EDIT: Target roles are in this section. Contact buttons link to GitHub and LinkedIn only. -->
+<section id="opportunities">
+  <div class="num">06 // OPEN TO OPPORTUNITIES</div>
+  <h2>Open to Opportunities</h2>
+  <p>I am looking for work as a Cybersecurity Engineer or as a Threat Analyst / Incident Response analyst. I am based in Kansas and available for remote work. Hours in any timezone are fine, including night and weekend shifts where the role calls for them.</p>
+  <p>The fastest way to see my work is the projects section above. To contact me, use GitHub or LinkedIn.</p>
+  <div class="buttons">
+    <a class="btn btn-primary" href="https://github.com/EchoRN0">GitHub - EchoRN0</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/skyler-nagengast">LinkedIn - Skyler Nagengast</a>
+  </div>
+</section>
+
+
+<!-- ================= SECTION: 07 Resume ================= -->
+<section id="resume">
+  <div class="num">07 // RESUME</div>
+  <h2>Resume Snapshot</h2>
+  <p class="strip">professional_summary.md</p>
+  <p>Incident handler and digital forensics graduate who finds the evidence, checks it twice, and writes down what it actually shows. Four years of AI data classification and quality assurance work at scale built the accuracy habits; GIAC training and hands-on SOC and DFIR lab work built the security side. The projects above are the proof, each with its status stated plainly and its evidence linked.</p>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Target roles</td><td>Cybersecurity Engineer; Threat Analyst / Incident Response</td></tr>
+    <tr><td>Location</td><td>Kansas | Remote available; any timezone hours, night and weekend shifts fine</td></tr>
+    <tr><td>TryHackMe</td><td>Echorn, top 6%, 80 rooms completed, 20 in SOC and DFIR areas (Dec 6, 2026)</td></tr>
+    <tr><td>Contact</td><td>GitHub and LinkedIn, linked below</td></tr>
+  </table>
+  <div class="buttons">
+    <a class="btn btn-primary" href="https://github.com/EchoRN0">GitHub - EchoRN0</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/skyler-nagengast">LinkedIn</a>
+  </div>
+</section>
+
+<!-- ================= SECTION: 08 Brand Kit ================= -->
+<section id="brand">
+  <div class="num">08 // BRAND KIT</div>
+  <h2>Brand Kit</h2>
+  <p>The identity system for EchoRN: type, colors, and voice. The same set is used on this site, on GitHub, and in project writeups.</p>
+  <h3>Typography</h3>
+  <table>
+    <tr><th>Use</th><th>Font</th><th>Where</th></tr>
+    <tr><td>Display</td><td>Space Grotesk</td><td>Headlines, wordmark, hero text</td></tr>
+    <tr><td>Body</td><td>Inter</td><td>Body text, descriptions, page text</td></tr>
+    <tr><td>Code / Accent</td><td>Source Code Pro</td><td>Data labels, badges, status chips, code</td></tr>
+  </table>
+  <h3>Colors</h3>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#0D1B2A;"></div><div class="swatch-label">Deep Navy #0D1B2A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#161B22;"></div><div class="swatch-label">Panel #161B22</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#00D4FF;"></div><div class="swatch-label">Electric Cyan #00D4FF</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#22D3EE;"></div><div class="swatch-label">Cyan Light #22D3EE</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FF6B8A;"></div><div class="swatch-label">Coral Rose #FF6B8A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E6EDF3;"></div><div class="swatch-label">Text #E6EDF3</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#8B949E;"></div><div class="swatch-label">Muted #8B949E</div></div>
+  </div>
+  <p>Click any swatch to copy its hex code.</p>
+  <h3>Voice</h3>
+  <div class="grid">
+    <div class="card"><h3>Direct</h3><p>Says what the work is and what stage it is at. No padded claims.</p></div>
+    <div class="card"><h3>Evidence-backed</h3><p>Every claim points to a file, a rule, a screenshot, or a date a reader can check.</p></div>
+    <div class="card"><h3>Clear for beginners</h3><p>New terms get a plain explanation the first time they appear, with the steps shown.</p></div>
+    <div class="card"><h3>Protective</h3><p>The point of the work is defense: keeping data and the people behind it safe.</p></div>
+  </div>
+
+  <h3 style="margin-top:20px;">Usage Checklist <span class="check-count" id="checkCount">0 / 6</span></h3>
+  <ul class="checklist" id="brandChecklist">
+    <li><label><input type="checkbox"> Logo used in approved color variant</label></li>
+    <li><label><input type="checkbox"> Font hierarchy follows brand guide</label></li>
+    <li><label><input type="checkbox"> Color ratio: 60/30/10 applied</label></li>
+    <li><label><input type="checkbox"> Brand voice pillars reflected in copy</label></li>
+    <li><label><input type="checkbox"> Social profiles use correct dimensions</label></li>
+    <li><label><input type="checkbox"> All assets exported at correct resolution</label></li>
+  </ul>
+  <p style="margin-top:14px;">Imagery style: technical diagrams, network maps, and dark backgrounds with cyan and coral accent light. No stock photos of people in hoods.</p>
+</section>
+
+<!-- ================= SECTION: Footer ================= -->
+<!-- EDIT: Footer name, location, and links are on the lines below. -->
+<footer>
+  <p style="color:#8B949E;">Skyler Nagengast (EchoRN) - Kansas | Remote Available</p>
+  <p style="color:#8B949E;">GitHub: <a href="https://github.com/EchoRN0">github.com/EchoRN0</a> &nbsp;|&nbsp; LinkedIn: <a href="https://www.linkedin.com/in/skyler-nagengast">linkedin.com/in/skyler-nagengast</a> &nbsp;|&nbsp; TryHackMe: <a href="https://tryhackme.com/p/Echorn">Echorn</a></p>
+  <p style="color:#8B949E;">Built with plain HTML, CSS, and a little JavaScript.</p>
 </footer>
+
+</div>
+
+<script>
+// Skills ticker: tools and areas with hands-on lab or training evidence.
+(function(){
+  var skills = ["DIGITAL FORENSICS","INCIDENT RESPONSE","NETWORK SECURITY","PYTHON","SQL","NMAP","WIRESHARK","KALI LINUX","THREAT HUNTING","CLOUD SECURITY","OSINT","AI DATA CLASSIFICATION","DETECTION RULES","PACKET CAPTURE"];
+  var line = skills.join(" \u25C6 ") + " \u25C6 ";
+  document.getElementById("tickerTrack").textContent = line + line;
+})();
+// Live GitHub repos, curated to the portfolio set.
+(function(){
+  var keep = ["cybersecurity-home-lab","cybersecurity-portfolio","EchoRN0"];
+  var box = document.getElementById("repoList");
+  function render(repos){
+    box.innerHTML = "";
+    repos.forEach(function(r){
+      var div = document.createElement("div"); div.className = "repo";
+      var a = document.createElement("a"); a.href = r.html_url; a.textContent = r.name;
+      var meta = document.createElement("div"); meta.className = "meta";
+      meta.textContent = (r.description || "") + " | updated " + (r.updated_at || "").slice(0,10);
+      div.appendChild(a); div.appendChild(meta); box.appendChild(div);
+    });
+    if (!repos.length) box.innerHTML = '<p class="meta">Repositories are listed on the profile link below.</p>';
+  }
+  fetch("https://api.github.com/users/EchoRN0/repos?sort=updated&per_page=100")
+    .then(function(resp){ return resp.json(); })
+    .then(function(all){
+      var repos = (all || []).filter(function(r){ return keep.indexOf(r.name) !== -1; });
+      repos.sort(function(a,b){ return keep.indexOf(a.name) - keep.indexOf(b.name); });
+      render(repos);
+    })
+    .catch(function(){
+      render(keep.map(function(n){ return {name:n, html_url:"https://github.com/EchoRN0/"+n, description:"", updated_at:""}; }));
+    });
+})();
+// Click a color swatch to copy its hex code.
+document.querySelectorAll(".swatch").forEach(function(sw){
+  sw.addEventListener("click", function(){
+    var label = sw.querySelector(".swatch-label");
+    var hex = (label.textContent.match(/#[0-9A-Fa-f]{6}/) || [])[0];
+    if (!hex) return;
+    function done(){ var old = label.textContent; label.innerHTML = old + ' <span class="copied">Copied</span>'; setTimeout(function(){ label.textContent = old; }, 1400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, done); else done();
+  });
+});
+// Brand checklist counter.
+(function(){
+  var boxes = document.querySelectorAll("#brandChecklist input[type=checkbox]");
+  var count = document.getElementById("checkCount");
+  function update(){ var n = 0; boxes.forEach(function(b){ if (b.checked) n++; }); count.textContent = n + " / " + boxes.length; }
+  boxes.forEach(function(b){ b.addEventListener("change", update); });
+})();
+</script>
 </body>
 </html>
