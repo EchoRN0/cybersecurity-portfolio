@@ -103,7 +103,6 @@
     <a href="#certifications">05 Certifications</a>
     <a href="#opportunities">06 Opportunities</a>
     <a href="#resume">07 Resume</a>
-    <a href="#brand">08 Brand Kit</a>
   </div>
 </nav>
 
@@ -132,9 +131,11 @@
   <p>That background points in one direction: find the evidence, check it twice, and write down what it actually shows. I am now building the projects on this page to show detection and incident response work with real files, real rules, and results a reader can check.</p>
 
   <div class="card" style="margin-top:16px;">
-    <h3>Brand Story</h3>
-    <p>EchoRN was born from a simple truth: the best investigators do not just look for problems, they diagnose them. Years in healthcare operations, managing physician offices, coordinating anesthesia teams, and transcribing surgical records, built the same habits this work runs on: triage what matters, check the evidence, record it exactly.</p>
-    <p>The RN in EchoRN is not a nursing credential. It is a methodology: triage threats, diagnose vulnerabilities, and treat networks with systematic rigor.</p>
+    <h3>Identity Story</h3>
+    <p>EchoRN is the tag my work travels under: on GitHub, in labs, and in challenges. It is also a short statement of how I work, and where that way of working came from.</p>
+    <p>Years in healthcare operations, managing physician offices, coordinating anesthesia teams, and transcribing surgical records, taught a clinical order of work: triage what matters first, diagnose from the evidence in front of you, and record exactly what you found. The best investigators do not just look for problems, they diagnose them.</p>
+    <p>The RN in EchoRN is not a nursing credential. It is that methodology, carried into security: triage threats, diagnose vulnerabilities from evidence, and treat networks with the same systematic rigor.</p>
+    <p>Echo is the other half of the name: a signal sent out, and listened for on its return. Incident response runs on the same motion. Send the query, read what comes back, and let the answer, not the guess, set the next step.</p>
   </div>
   <div class="grid2">
     <div class="card">
@@ -271,49 +272,6 @@
   </div>
 </section>
 
-<!-- ================= SECTION: 08 Brand Kit ================= -->
-<section id="brand">
-  <div class="num">08 // BRAND KIT</div>
-  <h2>Brand Kit</h2>
-  <p>The identity system for EchoRN: type, colors, and voice. The same set is used on this site, on GitHub, and in project writeups.</p>
-  <h3>Typography</h3>
-  <table>
-    <tr><th>Use</th><th>Font</th><th>Where</th></tr>
-    <tr><td>Display</td><td>Space Grotesk</td><td>Headlines, wordmark, hero text</td></tr>
-    <tr><td>Body</td><td>Inter</td><td>Body text, descriptions, page text</td></tr>
-    <tr><td>Code / Accent</td><td>Source Code Pro</td><td>Data labels, badges, status chips, code</td></tr>
-  </table>
-  <h3>Colors</h3>
-  <div class="swatches">
-    <div class="swatch"><div class="swatch-color" style="background:#0D1B2A;"></div><div class="swatch-label">Deep Navy #0D1B2A</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#161B22;"></div><div class="swatch-label">Panel #161B22</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#00D4FF;"></div><div class="swatch-label">Electric Cyan #00D4FF</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#22D3EE;"></div><div class="swatch-label">Cyan Light #22D3EE</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#FF6B8A;"></div><div class="swatch-label">Coral Rose #FF6B8A</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#E6EDF3;"></div><div class="swatch-label">Text #E6EDF3</div></div>
-    <div class="swatch"><div class="swatch-color" style="background:#8B949E;"></div><div class="swatch-label">Muted #8B949E</div></div>
-  </div>
-  <p>Click any swatch to copy its hex code.</p>
-  <h3>Voice</h3>
-  <div class="grid">
-    <div class="card"><h3>Direct</h3><p>Says what the work is and what stage it is at. No padded claims.</p></div>
-    <div class="card"><h3>Evidence-backed</h3><p>Every claim points to a file, a rule, a screenshot, or a date a reader can check.</p></div>
-    <div class="card"><h3>Clear for beginners</h3><p>New terms get a plain explanation the first time they appear, with the steps shown.</p></div>
-    <div class="card"><h3>Protective</h3><p>The point of the work is defense: keeping data and the people behind it safe.</p></div>
-  </div>
-
-  <h3 style="margin-top:20px;">Usage Checklist <span class="check-count" id="checkCount">0 / 6</span></h3>
-  <ul class="checklist" id="brandChecklist">
-    <li><label><input type="checkbox"> Logo used in approved color variant</label></li>
-    <li><label><input type="checkbox"> Font hierarchy follows brand guide</label></li>
-    <li><label><input type="checkbox"> Color ratio: 60/30/10 applied</label></li>
-    <li><label><input type="checkbox"> Brand voice pillars reflected in copy</label></li>
-    <li><label><input type="checkbox"> Social profiles use correct dimensions</label></li>
-    <li><label><input type="checkbox"> All assets exported at correct resolution</label></li>
-  </ul>
-  <p style="margin-top:14px;">Imagery style: technical diagrams, network maps, and dark backgrounds with cyan and coral accent light. No stock photos of people in hoods.</p>
-</section>
-
 <!-- ================= SECTION: Footer ================= -->
 <!-- EDIT: Footer name, location, and links are on the lines below. -->
 <footer>
@@ -356,23 +314,6 @@
     .catch(function(){
       render(keep.map(function(n){ return {name:n, html_url:"https://github.com/EchoRN0/"+n, description:"", updated_at:""}; }));
     });
-})();
-// Click a color swatch to copy its hex code.
-document.querySelectorAll(".swatch").forEach(function(sw){
-  sw.addEventListener("click", function(){
-    var label = sw.querySelector(".swatch-label");
-    var hex = (label.textContent.match(/#[0-9A-Fa-f]{6}/) || [])[0];
-    if (!hex) return;
-    function done(){ var old = label.textContent; label.innerHTML = old + ' <span class="copied">Copied</span>'; setTimeout(function(){ label.textContent = old; }, 1400); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, done); else done();
-  });
-});
-// Brand checklist counter.
-(function(){
-  var boxes = document.querySelectorAll("#brandChecklist input[type=checkbox]");
-  var count = document.getElementById("checkCount");
-  function update(){ var n = 0; boxes.forEach(function(b){ if (b.checked) n++; }); count.textContent = n + " / " + boxes.length; }
-  boxes.forEach(function(b){ b.addEventListener("change", update); });
 })();
 </script>
 </body>
