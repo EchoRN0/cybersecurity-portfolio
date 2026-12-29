@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Trust Container Baselines - A Field Runbook by EchoRN</title>
+<link rel="stylesheet" href="gcp.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="index.html">Google Cloud Projects</a>
+      <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Google Cloud Projects</a> / Field Runbook</p>
+</div>
+
+<div class="wrap hero" style="padding-top:36px">
+  <p class="kicker">EchoRN Field Runbook - written for the DevOps team, beginner-first</p>
+  <h1>Zero Trust Security Baselines<br>for Containerized Workloads</h1>
+  <p class="role">My own runbook for protecting every containerized workload across a corporate fleet on Google Kubernetes Engine. It grows out of the Google Cloud coursework and hands-on labs in this section, and it is written the way I would want it handed to me on my first week: every baseline states the rule, names the move, walks the steps in order, and ends with a verification that proves the control works, because a control nobody has tested is a hope, not a baseline.</p>
+  <p class="asof">How this runbook works: commands use placeholders like $PROJECT_ID. Each baseline opens with a fill table saying what each placeholder is, where to find it, and a safe example. Work top to bottom inside a baseline. Do not skip the verify step; the verify step is the job. Where a scenario fits better than a checklist, the baseline links to an interactive decision tree that walks it.</p>
+  <div class="hero-actions">
+    <a class="btn" href="decision-tree.html#onboard">Walk it: Onboard a New Workload</a>
+    <a class="btn" href="decision-tree.html#yaml">Walk it: The Policy That Would Not Parse</a>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>The doctrine, in one paragraph</h2>
+  <div class="card">
+    <p>Assume breach. A container will eventually be compromised, a dependency will eventually be poisoned, a credential will eventually leak. The baselines below are built so that when that day comes, the blast radius is one pod, one identity, one namespace: the fleet is segmented, keyless, sandboxed, and hardware-encrypted, and every layer can prove it. Five domains, in the order you build them: the harbor, the badges, the inspection line, the isolation ward, and the bulkheads.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>Domain 0 - The harbor: cluster baseline</h2>
+  <p class="lede"><span class="play">GATE-19 THE SEALED HARBOR</span></p>
+  <div class="card">
+    <p><strong>The rule.</strong> Every production cluster is GKE Autopilot, private, on Container-Optimized OS, with a least-privilege node identity and group-based access. No exceptions, no hand-tuned snowflakes; drift is the enemy and automation is how you outrun it.</p>
+    <p><strong>Fill table.</strong> $PROJECT_ID: your GCP project, from the console header or gcloud config get-value project. Example: acme-prod-fleet. $REGION: the cluster's region. Example: us-central1.</p>
+    <p><strong>Steps.</strong></p>
+    <p>1. Create clusters in Autopilot mode so Google enforces the hardened baseline for you: private nodes, COS on every worker, no privileged containers, automatic patching. A cluster you must remember to harden is a cluster that will quietly unharden.<br>
+    2. Keep the control plane private. Use the DNS-based endpoint with a private endpoint configuration and an authorized networks list limited to your management range, then wrap the project in a VPC Service Controls perimeter. The management API should be unreachable from the open internet even with valid credentials in hand.<br>
+    3. Give the nodes their own identity, never the default Compute Engine service account. The node service account holds exactly four roles: roles/logging.logWriter, roles/monitoring.metricWriter, roles/stackdriver.resourceMetadata.writer, and roles/artifactregistry.reader so nodes can pull images from your private registry.<br>
+    4. Govern human access with groups, not individuals. Create the parent security group (its name must start with gke-security-groups), nest your role groups inside it, and bind those groups to narrow Kubernetes roles. Offboarding a person becomes removing them from a group, once, everywhere.<br>
+    5. Encrypt node boot disks with a customer-managed key (CMEK). The Compute Engine service agent needs roles/cloudkms.cryptoKeyEncrypterDecrypter on the key, and the project number, not the project ID, is what names that agent.</p>
+    <p><strong>Verify.</strong> From outside the corporate network, kubectl against the cluster must fail. From inside, it must succeed only for group members. If either direction surprises you, the harbor is not sealed.</p>
+    <p><strong>Walk it.</strong> <a href="decision-tree.html#onboard">Onboard a New Workload</a> starts from this baseline and checks each domain in turn.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>Domain 1 - The badges: identity and secrets</h2>
+  <p class="lede"><span class="play">GATE-20 THE BADGE SWAP</span> <span class="play">VAULT-05 THE VAULT DOOR</span> <span class="play">GATE-21 THE ROOT KEEPER</span></p>
+  <div class="card">
+    <p><strong>The rule.</strong> No static keys anywhere. No downloadable JSON service account keys, no credentials baked into images, no secrets sitting in plain Kubernetes Secrets when a managed store exists. Every pod carries a short-lived, workload-scoped identity, and every secret is fetched at runtime or encrypted under a key you control.</p>
+    <p><strong>Fill table.</strong> $NAMESPACE: the Kubernetes namespace the workload runs in. Example: payments-prod. $KSA: the Kubernetes service account name you create for the pod. Example: payments-ksa. $GSA: the Google service account the pod will act as. Example: payments-reader. $PROJECT_NUMBER: the numeric project number, from gcloud projects describe $PROJECT_ID. It is not the project ID, and the difference breaks bindings silently.</p>
+    <p><strong>Steps, keyless pod identity.</strong></p>
+    <p>1. Create the Google service account and grant it only the permissions the workload needs, on only the resources it needs. Read-only work gets a viewer role on one bucket or one dataset, never editor on a project.<br>
+    2. Create the Kubernetes service account in the workload's namespace: kubectl create serviceaccount $KSA -n $NAMESPACE.<br>
+    3. Bind the two identities. The member string is built from the project number and names the exact namespace and service account: principal://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$PROJECT_ID.svc.id.goog/subject/ns/$NAMESPACE/sa/$KSA, granted roles/iam.workloadIdentityUser on the Google service account.<br>
+    4. Annotate the Kubernetes service account so the platform knows the pairing: kubectl annotate serviceaccount $KSA -n $NAMESPACE iam.gke.io/gcp-service-account=$GSA@$PROJECT_ID.iam.gserviceaccount.com. Both halves are required; a binding without the annotation, or the reverse, is a pod with no identity.<br>
+    5. Point the workload at the Kubernetes service account (serviceAccountName in the pod spec) and let the metadata server exchange short-lived tokens automatically. There is nothing to rotate because there is nothing to steal.</p>
+    <p><strong>Verify, the two-pod test.</strong> Run a throwaway pod with no service account specified and try the protected action; it must be refused, in my lab with an HTTP 403 naming the missing storage permission. Run the same action from a pod carrying the bound service account; it must succeed. A baseline you have only seen succeed is unproven; you need the refusal on record too.</p>
+    <p><strong>Steps, secrets.</strong></p>
+    <p>1. Store application secrets in Secret Manager, one secret per credential, access granted per workload identity with roles/secretmanager.secretAccessor on that secret only.<br>
+    2. Deliver secrets to pods through the Secret Manager add-on's CSI driver, mounted as files in memory at runtime. The pod reads a file; nothing sensitive lives in the pod spec, the image, or etcd.<br>
+    3. For the native Kubernetes Secrets that cannot be avoided, turn on Application-Layer Secrets Encryption with a Cloud KMS key so etcd holds ciphertext, not base64. Base64 is an encoding, not a control.<br>
+    4. Issue workload certificates from your own private CA in Certificate Authority Service rather than trusting default platform certificates, so workload-to-workload mTLS answers to an authority you govern.</p>
+    <p><strong>Walk it.</strong> <a href="decision-tree.html#leakedkey">The Key in the Repo</a> walks the day a static key is found anyway: contain first, then migrate the workload to this baseline.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>Domain 2 - The inspection line: software supply chain</h2>
+  <p class="lede"><span class="play">WATCH-08 THE INSPECTION LINE</span></p>
+  <div class="card">
+    <p><strong>The rule.</strong> Only images built by the trusted pipeline, scanned, and cryptographically signed may run. Scanning tells you what is inside an image; signing tells you where it came from. You need both, and the deploy gate checks the signature, not your confidence.</p>
+    <p><strong>Fill table.</strong> $REPO: your Artifact Registry repository. Example: fleet-images. $IMAGE_PATH: the full registry path of the image. Example: us-east1-docker.pkg.dev/$PROJECT_ID/$REPO/payments-api. $IMAGE_DIGEST: the sha256 digest of the exact image, read from the registry. Attestations bind to the digest, never the tag.</p>
+    <p><strong>Steps.</strong></p>
+    <p>1. Host images in Artifact Registry with vulnerability scanning on (the Container Analysis API enabled), so every push is catalogued against known CVEs with severity tiers.<br>
+    2. Set tags immutable on production repositories, so a pushed version can never be silently replaced: gcloud artifacts repositories update $REPO --location=$REGION --project=$PROJECT_ID --immutable-tags.<br>
+    3. Split registry permissions: the CI/CD pipeline's service account alone holds roles/artifactregistry.repoAdmin; node identities hold only roles/artifactregistry.reader.<br>
+    4. Scan before the registry too. In the pipeline, run software composition analysis, static analysis, a secret scanner, and an infrastructure-as-code scanner on every commit. A finding pauses the build for remediation; it does not become a ticket someone reads next quarter.<br>
+    5. Build the gate. Create a Container Analysis Note, an attestor bound to it, and an asymmetric signing key in Cloud KMS (ec-sign-p256-sha256). Add the key's public half to the attestor.<br>
+    6. Set the Binary Authorization policy: default rule permissive for the fleet, and a cluster rule for each production cluster, keyed exactly ZONE.cluster-name, set to REQUIRE_ATTESTATION by your attestor with enforcement ENFORCED_BLOCK_AND_AUDIT_LOG. One wrong character in that key and the policy governs a cluster that does not exist.<br>
+    7. Sign in the pipeline, after the build: read the digest, create the signature payload for the artifact URL at that digest, sign it with KMS, and create the attestation. Deployments reference the image by digest.</p>
+    <p><strong>Verify, push on the gate.</strong> Deploy an unsigned image to a governed cluster: the deployment object is created and no pod ever runs; the events carry the denied-by Binary Authorization message. Deploy the signed image by digest: the pod runs. Both halves go in the change record. Writing policy YAML by heredoc has its own failure modes; when an import refuses, walk <a href="decision-tree.html#yaml">The Policy That Would Not Parse</a> before you rewrite anything.</p>
+    <p><strong>Walk it.</strong> <a href="decision-tree.html#vendor">The Vendor Image</a> walks a third-party image through this line without lowering the gate.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>Domain 3 - The isolation ward: kernel and hardware isolation</h2>
+  <p class="lede"><span class="play">GATE-22 THE ISOLATION WARD</span> <span class="play">VAULT-09 THE MEMORY VAULT</span></p>
+  <div class="card">
+    <p><strong>The rule.</strong> Untrusted code never shares the host kernel's trust, and crown-jewel data never sits in plaintext memory. A container is a process with good marketing; treat its boundary accordingly.</p>
+    <p><strong>Steps.</strong></p>
+    <p>1. Run untrusted and high-risk workloads, anything executing generated code, third-party plugins, or agent tool calls, under GKE Sandbox (gVisor), where a user-space proxy kernel intercepts system calls before they reach the host. For AI agent workloads, use GKE Agent Sandbox with a SandboxTemplate that drops all capabilities, forbids privilege escalation, refuses to run as root, and does not hand the pod a service account token it does not need.<br>
+    2. Pre-warm a pool of sandboxes for agent work so isolation never loses an argument to latency, and give every distinct task its own freshly claimed sandbox. Shared sandboxes are shared blast radius.<br>
+    3. Put sensitive workloads on Confidential GKE Nodes, which encrypt data in use in node memory at the hardware level. In Autopilot this is a cluster-level switch; in Standard clusters it is per node pool, and sensitive workloads are routed onto the protected pool with nodeSelectors.</p>
+    <p><strong>Verify.</strong> The sandbox proof is a behavior test: run the workload's riskiest action in the sandbox and confirm the host never sees the raw system calls, and confirm a memory-scraping attempt against a confidential node returns ciphertext. File both with the workload's onboarding record.</p>
+    <p><strong>Walk it.</strong> <a href="decision-tree.html#nightpage">The 2 a.m. Page</a> uses this domain and the next one under live incident pressure.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>Domain 4 - The bulkheads: network micro-segmentation</h2>
+  <p class="lede"><span class="play">GATE-23 THE BULKHEADS</span></p>
+  <div class="card">
+    <p><strong>The rule.</strong> Inside the cluster, nothing talks to anything by default. Every allowed conversation between services is written down in a network policy, and everything not written down is denied. A breached frontend should meet a wall in every direction except the one door it legitimately uses.</p>
+    <p><strong>Steps.</strong></p>
+    <p>1. Confirm Dataplane V2 (eBPF) enforcement, on by default in Autopilot, before writing a single policy. A policy on a cluster that does not enforce policies is documentation.<br>
+    2. Start every production namespace from a default-deny position: a policy selecting all pods with no ingress rules, and the same for egress when the namespace is ready.<br>
+    3. Add explicit allows, one conversation at a time, selecting pods by label. The pattern from my lab: a policy on the backend pods admitting ingress only from pods labeled as the frontend. Everything else, including your own test pod, times out.<br>
+    4. Never forget DNS. The moment egress is governed, name resolution is a policy decision: add an egress allow to the kube-dns pods in kube-system on UDP and TCP port 53, or every workload in the namespace fails in a way that looks like an application bug.<br>
+    5. Change policies like code: version control, review, and a two-sided test with every change.</p>
+    <p><strong>Verify, the two-pod test again.</strong> From an unlabeled pod, call the protected service: the request must time out. From a correctly labeled pod, the same call must succeed. My lab run has both halves on record, the welcome page before the policy and the timeout after it, which is exactly the before-and-after a reviewer should ask you for.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>The preventative cadence</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="card-tag">Every deployment</p>
+      <p>Image built by the pipeline, scanned, signed, deployed by digest. Workload carries its bound service account, no static keys in the change. New pod-to-service conversation has a network policy in the same change, with its two-pod test attached.</p>
+    </div>
+    <div class="card">
+      <p class="card-tag">Every week</p>
+      <p>Review critical and high findings from registry scanning and pick the remediation order by exposure, not by age. Sweep for service accounts with downloadable keys and for pods running on default identities. Export the Binary Authorization policy and diff the cluster rule keys against the live cluster list.</p>
+    </div>
+    <div class="card">
+      <p class="card-tag">Every month</p>
+      <p>Push on every gate once, on purpose: an unsigned deployment that must be refused, an unlabeled pod that must time out, an unbound pod that must get its 403. A gate that has not been tested in a month is assumed decorative until proven otherwise. Review group memberships against the team roster.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <h2>The moves index</h2>
+  <div class="card">
+    <p><span class="play">GATE-19 THE SEALED HARBOR</span> cluster baseline: Autopilot, private control plane, COS, group RBAC, CMEK node disks.<br>
+    <span class="play">GATE-20 THE BADGE SWAP</span> keyless pod identity through Workload Identity Federation for GKE.<br>
+    <span class="play">VAULT-05 THE VAULT DOOR</span> Secret Manager, runtime-mounted secrets, KMS-encrypted etcd.<br>
+    <span class="play">GATE-21 THE ROOT KEEPER</span> private CA and workload mTLS under your own authority.<br>
+    <span class="play">WATCH-08 THE INSPECTION LINE</span> scanning, signing, and the Binary Authorization deploy gate.<br>
+    <span class="play">GATE-22 THE ISOLATION WARD</span> gVisor sandboxes for untrusted and agent workloads.<br>
+    <span class="play">VAULT-09 THE MEMORY VAULT</span> Confidential GKE Nodes encrypting data in use.<br>
+    <span class="play">GATE-23 THE BULKHEADS</span> default-deny network policies with explicit, tested allows.</p>
+    <p class="note">Provenance, stated plainly: this runbook is my synthesis, written December 2026 from the Google Cloud Professional Cloud Security Engineer renewal coursework in this section and from my own runs of its four hands-on labs, each scored 100/100. The two-pod tests, the signing chain, and the policy troubleshooting tree all come out of those runs. The course scenario company, Cymbal Wealth, is fictional and belongs to the courses; the baselines above are written for any corporate fleet, including yours.</p>
+  </div>
+</div>
+
+</body>
+</html>
