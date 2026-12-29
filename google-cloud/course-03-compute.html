@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3: Compute and VM Hardening - Google Cloud Projects - EchoRN</title>
+<link rel="stylesheet" href="gcp.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="index.html">Google Cloud Projects</a>
+      <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Google Cloud Projects</a> / Course 3</p>
+</div>
+
+<div class="wrap hero" style="padding-top:36px">
+  <p class="kicker">Course 3 - Complete, December 28, 2026</p>
+  <h1>Security Best Practices<br>in Google Cloud: Compute</h1>
+  <p class="role">Turning a standard VM fleet into a verified, trusted execution environment for the scenario firm's trading engine (Cymbal Wealth, fictional): identity without key files, one guarded door for access, boot integrity rooted in hardware, and memory that stays encrypted while it is being used.</p>
+  <div class="stat-row">
+    <div class="stat"><strong>100/100</strong><span>hands-on lab score, all four checkpoints at full marks</span></div>
+    <div class="stat"><strong>75%</strong><span>final quiz (passing score 75%), completion badge earned. The one missed question is recorded on this page.</span></div>
+    <div class="stat"><strong>4</strong><span>plays, each upgraded from lesson form to lab-tested on the same day</span></div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The lab</p>
+  <h2>Secure Virtual Machine Workloads on Google Cloud</h2>
+  <div class="lab">
+    <p><strong>Run December 28, 2026. Score: <span class="score">100/100</span>.</strong> Four builds in one live project. First, keyless impersonation: I inspected a dedicated trading engine service account holding a single bucket role, granted myself token creator rights on that account only, and listed the protected models bucket as that identity, with no key file anywhere in the flow. Second, a Shielded VM with Secure Boot, vTPM, and integrity monitoring all on, verified against its boot attestation events in Cloud Logging. Third, a Confidential VM on AMD SEV with live migration disabled by policy, its describe output proving the confidential type and the complete absence of a public address. Fourth, the access path: OS Login switched on by instance metadata, an IAP firewall rule standing as the only allowed ingress, and an SSH session through the IAP tunnel into a machine whose only address is private, with Private Google Access answering from inside.</p>
+    <p>Three recoveries are part of the record: an impersonation attempt denied by IAM propagation lag and retried successfully, an instance create denied once on permissions and retried, and an integrity log query that returned empty on a five-minute window before the events landed. Each is written up in the lab debrief, because a run with no friction teaches less than a run whose friction is explained.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The plays</p>
+  <h2>Named moves from this course</h2>
+  <table class="plays">
+    <tr><th style="width:26%">Play</th><th style="width:37%">What it does</th><th>CTF and real-world view</th></tr>
+    <tr><td><strong>GATE-18 THE NAMED ENGINE</strong></td><td>One dedicated service account per workload, key creation abolished by organization policy, custom roles built from exact permission lists, and actAs granted on the single account, never the project.</td><td>The leaked key file is the oldest credential in cloud CTFs. Here the file does not exist, and a captured token buys one job for minutes.</td></tr>
+    <tr><td><strong>GATE-17 THE DRAWBRIDGE</strong></td><td>Public IPs denied and stripped, SSH admitted only through IAP tunnels from Google's proxy range, OS Login tying shell accounts to Google identities, and a device condition on the grant.</td><td>The internet-facing SSH port is the first door every scanner knocks on. This play removes the door and keeps one crossing that checks the person and the device; offboarding ends access everywhere at once.</td></tr>
+    <tr><td><strong>WATCH-07 THE BOOT CHECK</strong></td><td>Shielded VMs mandated by policy: Secure Boot verifies signatures, the vTPM measures the boot, and integrity monitoring alerts when measurements drift from the baseline.</td><td>The bootkit lives below the operating system, where software defenses cannot see it. The check anchors trust in hardware and keeps disk keys sealed to an untampered boot.</td></tr>
+    <tr><td><strong>VAULT-08 THE DARK ROOM</strong></td><td>Confidential Computing: workloads run inside a hardware trusted execution environment with memory encrypted by processor-held keys, plus Confidential Space for multi-party work where even the operator cannot see the data.</td><td>The rogue administrator with physical access, and the memory dump: both return ciphertext. The course's own knowledge check answer, and the lab's third build.</td></tr>
+  </table>
+<p style="margin-top:14px"><a class="btn" href="decision-tree.html#zombie">Work this course's tree: The Zombie Key</a> <a class="btn" href="decision-tree.html#drift">The 3 a.m. Boot Alert</a></p>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Reports and the honest miss</p>
+  <h2>Written in THE WORKUP form</h2>
+  <ul class="building-list">
+    <li><strong>C-01 to C-05.</strong> Five reports, from the opening audit briefing to the Confidential VM close-out, plus the course's own hardening runbook mapped play by play.</li>
+    <li><strong>The quiz miss, kept.</strong> The final quiz's public exposure question asked for the control pairing that removes public IPs and centralizes SSH access; the correct answer is IAP TCP forwarding with OS Login, the exact build in the lab's fourth task. I selected a pairing built on Workload Identity and Confidential VMs, which solve different problems. The miss and its correction are filed in my notes, because a record that only keeps the wins is marketing, not evidence.</li>
+    <li><strong>Interview record.</strong> 16 questions from this course. All four plays' topics stand at practiced from the lab; Confidential Space stands at seen, because the lab does not build one.</li>
+  </ul>
+  <p class="asof"><a href="course-02-models.html">Previous: Course 2, Models</a> - <a href="course-04-containers.html">Next: Course 4, Containers</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Google Cloud Projects</a> - <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a> - <a href="../index.html">Main portfolio</a></p>
+  </div>
+</footer>
+</body>
+</html>

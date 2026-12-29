@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 1: Data Protection - Google Cloud Projects - EchoRN</title>
+<link rel="stylesheet" href="gcp.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="index.html">Google Cloud Projects</a>
+      <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Google Cloud Projects</a> / Course 1</p>
+</div>
+
+<div class="wrap hero" style="padding-top:36px">
+  <p class="kicker">Course 1 - Complete, December 23, 2026</p>
+  <h1>Security Best Practices<br>in Google Cloud: Data</h1>
+  <p class="role">Protecting data in BigQuery and Cloud Storage for the course scenario firm, Cymbal Wealth (fictional): encryption under customer control, one door for access, a census of what data exists and where it is sensitive, and evidence that all of it worked.</p>
+  <div class="stat-row">
+    <div class="stat"><strong>100/100</strong><span>hands-on lab score, all five progress checks passed on the first submission set</span></div>
+    <div class="stat"><strong>100%</strong><span>course assessment (passing score 75%), completion badge earned</span></div>
+    <div class="stat"><strong>25+</strong><span>named plays written from the five lessons</span></div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The lab</p>
+  <h2>Secure BigQuery Data with Fine-Grained Access Controls</h2>
+  <div class="lab">
+    <p><strong>Run December 23, 2026. Score: <span class="score">100/100</span>.</strong> In a live lab project, I built a Data Catalog taxonomy with policy tags for PII and Confidential data, tagged the client portfolio table's columns, and proved the access model with three identities: a data governance identity with full visibility, an analyst identity whose masked reader access returned character-masked values on tagged columns, and a US analyst identity whose row-level security policy returned only US rows from the same table everyone else queried whole. One live error, a stray shell token in a pasted command, was found and recovered during the run and is recorded in the writeup, because the recovery is part of the evidence.</p>
+    <p>Plays exercised by hand: GATE-13 THE LABEL SHELF (taxonomies and policy tags), GATE-04 THE COLUMN VEIL (column-level security and dynamic masking), GATE-05 THE ROW FILTER (row-level security).</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The plays</p>
+  <h2>Named moves from this course</h2>
+  <table class="plays">
+    <tr><th style="width:26%">Play</th><th style="width:37%">What it does</th><th>CTF and real-world view</th></tr>
+    <tr><td><strong>VAULT-01 THE DOUBLE LOCK</strong></td><td>Customer-managed encryption keys (CMEK) on storage and BigQuery, so Google holds the data and the customer holds the keys.</td><td>The stolen-backup scenario: exfiltrated disks and snapshots stay ciphertext without key access, and key use is logged.</td></tr>
+    <tr><td><strong>VAULT-02 THE KEYS STAY HOME</strong></td><td>Cloud External Key Manager: keys live in an external manager outside Google, with a per-operation justification on every use.</td><td>The subpoena and insider scenarios: access can be refused at the key, outside the platform holding the data.</td></tr>
+    <tr><td><strong>VAULT-07 THE SHREDDER</strong></td><td>Crypto-shredding: delete the key and the data it protects becomes unrecoverable, verifiably.</td><td>The right-to-erasure case where overwriting petabytes is not an answer.</td></tr>
+    <tr><td><strong>GATE-01 THE ONE DOOR</strong></td><td>Uniform bucket-level access, IAM only, public access prevention: one access system per bucket, no legacy ACL side doors.</td><td>The public-bucket headline, prevented by removing the second door instead of auditing it forever.</td></tr>
+    <tr><td><strong>GATE-02 THE GLASS WALL</strong></td><td>VPC Service Controls perimeters around storage and BigQuery APIs, blocking exfiltration to outside projects.</td><td>The valid-credentials exfiltration: stolen keys still cannot copy data across the wall.</td></tr>
+    <tr><td><strong>GATE-04 / GATE-05</strong></td><td>Column-level security with dynamic masking, and row-level security policies on BigQuery tables.</td><td>Proven in the lab: same table, three identities, three different answers, each correct for its role.</td></tr>
+    <tr><td><strong>GATE-10 THE GUEST BADGE</strong></td><td>Workforce Identity Federation: external identities federated in with attribute mapping and conditions, no Google accounts created.</td><td>The auditor-access case: time-boxed, group-checked access for people outside the organization.</td></tr>
+    <tr><td><strong>MASK-01 THE CENSUS</strong></td><td>Sensitive Data Protection discovery and inspection: find and classify sensitive data across the estate before deciding policy.</td><td>You cannot protect a column you do not know exists; the census is the recon phase, run by the defense.</td></tr>
+    <tr><td><strong>WATCH-01 THE CHART</strong></td><td>Data access audit logs configured and read as evidence, so access decisions leave a chart a reviewer can follow.</td><td>The incident question "who touched this data, and when" answered from records, not recollection.</td></tr>
+  </table>
+  <p class="note">The full playbook for this course, with defense steps, worked examples, and fill-in command tables, is part of the Master Playbook.</p>
+<p style="margin-top:14px"><a class="btn" href="decision-tree.html#exfil">Work this course's tree: The 2 a.m. Alert</a> <a class="btn" href="decision-tree.html#bucket">The Open Door</a></p>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Reports</p>
+  <h2>Written in THE WORKUP form</h2>
+  <ul class="building-list">
+    <li><strong>R-01 to R-06.</strong> Six reports covering the encryption estate, the access model, the Sensitive Data Protection program, and the lab's findings, each answering what it is, what matters most, and how it is attacked.</li>
+    <li><strong>Interview record.</strong> 42 questions from this course, answered from the material and tracked by status. The lab topics stand at practiced; the rest stand at seen, and the page says so.</li>
+  </ul>
+  <p class="asof"><a href="course-02-models.html">Next: Course 2, Securing AI Models</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Google Cloud Projects</a> - <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a> - <a href="../index.html">Main portfolio</a></p>
+  </div>
+</footer>
+</body>
+</html>

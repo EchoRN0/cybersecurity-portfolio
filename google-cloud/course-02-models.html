@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 2: Securing AI Models - Google Cloud Projects - EchoRN</title>
+<link rel="stylesheet" href="gcp.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="index.html">Google Cloud Projects</a>
+      <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">Google Cloud Projects</a> / Course 2</p>
+</div>
+
+<div class="wrap hero" style="padding-top:36px">
+  <p class="kicker">Course 2 - Complete, December 28, 2026</p>
+  <h1>Security Best Practices<br>in Google Cloud: Models</h1>
+  <p class="role">Securing an AI system end to end under Google's Secure AI Framework (SAIF): the scenario is Cymbal Advisor (fictional), a fleet of autonomous RAG agents handling market signals and client PII. The course maps seven AI threats to platform mitigations, and this page keeps both sides of that map.</p>
+  <div class="stat-row">
+    <div class="stat"><strong>100/100</strong><span>hands-on lab score, all four checkpoints at full marks</span></div>
+    <div class="stat"><strong>100%</strong><span>course assessment (passing score 80%), completion badge earned</span></div>
+    <div class="stat"><strong>7</strong><span>SAIF threats mapped to mitigations, each expanded into a step-by-step build</span></div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The lab</p>
+  <h2>Active Shielding with Model Armor</h2>
+  <div class="lab">
+    <p><strong>Run December 28, 2026. Score: <span class="score">100/100</span>.</strong> In a live lab project I built the two-template Model Armor pattern the lessons teach: an input template (advisor-input-filter) with prompt injection and jailbreak detection at medium-and-above confidence, malicious URL detection, and Sensitive Data Protection screening; and an output template (advisor-output-filter) with advanced SDP de-identification wired to inspect and de-identify templates. In an AI Platform Workbench notebook I then attacked my own configuration: a jailbreak prompt in the course's canonical shape was matched at high confidence and blocked, a known malicious test URL was intercepted, and a simulated model response containing a Social Security number, credit card, email, and phone number came back with every value replaced by its infoType tag. Flagged violations were audited in Cloud Logging.</p>
+    <p>Two honest holds are recorded with the lab: the inspect-only to inspect-and-block rollout was studied, not practiced, because the lab runs in block mode; and screening retrieved RAG context was studied, not practiced, because the lab screens prompts and responses. The tracker keeps those topics at seen until they are run.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Both sides of the board</p>
+  <h2>The SAIF threat map, attacker move to defensive play</h2>
+  <table class="plays">
+    <tr><th style="width:24%">Attacker move</th><th style="width:30%">How it plays</th><th style="width:22%">Defensive play</th><th>Why it works</th></tr>
+    <tr><td><strong>Model theft</strong></td><td>Copy the model weights out of storage to another project.</td><td><strong>GATE-02</strong> VPC Service Controls, inside GATE-14 THE LOCKED WING</td><td>The perimeter refuses the cross-project copy no matter whose credentials ask.</td></tr>
+    <tr><td><strong>Direct prompt injection</strong></td><td>"Ignore previous rules" typed straight at the model.</td><td><strong>MASK-11 THE SIEVE</strong> Model Armor input template</td><td>The prompt is screened before the model sees it; the lab run blocked it at high confidence.</td></tr>
+    <tr><td><strong>Indirect prompt injection</strong></td><td>Instructions planted in documents the agent retrieves.</td><td><strong>GATE-16 THE AIRLOCK</strong></td><td>Retrieved context is screened before it is appended to the prompt, so planted text never speaks in a trusted voice.</td></tr>
+    <tr><td><strong>Excessive agency</strong></td><td>A tricked agent uses its own tools and permissions against the firm.</td><td><strong>GATE-15 THE SHORT LEASH</strong></td><td>The policy of least agency: a SPIFFE-bound identity holding only the grants its job needs, mediated tool calls, and human approval for financial actions. A tricked delete fails because the identity cannot delete.</td></tr>
+    <tr><td><strong>Sensitive data leakage</strong></td><td>The model recites client PII in its answers.</td><td><strong>MASK-11</strong> output template with SDP</td><td>Responses are screened and de-identified on the way out; the lab run replaced every planted identifier with its tag.</td></tr>
+    <tr><td><strong>Jailbreak drift</strong></td><td>New jailbreak phrasings erode static defenses over time.</td><td><strong>WATCH-06 THE SPARRING LOOP</strong></td><td>Continuous red teaming converts each bypass into a control fix and a retest, so the defense adapts on a schedule.</td></tr>
+    <tr><td><strong>Supply chain poisoning</strong></td><td>Compromised training data or artifacts enter the pipeline quietly.</td><td><strong>WATCH-04 THE RECEIPT TRAIL</strong></td><td>Data lineage from dataset to model artifact, with hash verification, makes an unapproved source visible as a break in the chain.</td></tr>
+  </table>
+  <p class="note">Each row of this map is expanded in my SAIF matrix study into a beginner-level build with commands, proof steps, and the AWS, Azure, and open source equivalents, because a control you can only name in one cloud is a control you do not fully understand.</p>
+<p style="margin-top:14px"><a class="btn" href="decision-tree.html#agent">Work this course's tree: The Tricked Agent</a> <a class="btn" href="decision-tree.html#weights">The Weight Lifter</a></p>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Reports</p>
+  <h2>Written in THE WORKUP form</h2>
+  <ul class="building-list">
+    <li><strong>M-01 to M-07.</strong> Seven reports, from the opening threat briefing to the secure RAG pipeline close-out.</li>
+    <li><strong>Interview record.</strong> 25 questions from this course. Model Armor's two-template pattern and its SDP wiring stand at practiced from the lab; rollout staging and retrieved-context screening stand at seen, with the reasons recorded.</li>
+  </ul>
+  <p class="asof"><a href="course-01-data.html">Previous: Course 1, Data</a> - <a href="course-03-compute.html">Next: Course 3, Compute</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Google Cloud Projects</a> - <a href="playbook.html">Master Playbook</a>
+      <a href="decision-tree.html">Decision Trees</a> - <a href="../index.html">Main portfolio</a></p>
+  </div>
+</footer>
+</body>
+</html>
