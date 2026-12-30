@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI System Fingerprinting and Adversary Profiling - Skyler Nagengast (EchoRN)</title>
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="../index.html#portfolio">Portfolio</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="method.html">The Method</a>
+      <a href="decision-tree.html">Decision Trees</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="kicker">AI System Fingerprinting and Adversary Profiling</p>
+  <h1>Name the system.<br>Profile how it breaks.</h1>
+  <p class="role">A security project that identifies what an AI system is, who built it, and what runs underneath it, then profiles how it is likely to fail and whether that failure can be fixed.</p>
+  <p class="lede">Most fingerprinting stops at curiosity: which model is this? This project fingerprints to make security decisions. Identity answers who built it and what it is. Behavior answers how it will break and whether the break can be fixed. The two together set the test order, the risk rating, and the report. The project is Building: the method and the first case study are complete, and the calibration runs that will price its accuracy come next.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="method.html">Read the method</a>
+    <a class="btn" href="decision-tree.html">Walk a decision tree</a>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><strong>3</strong><span>layers: Identity, Behavior, Reporting. Each layer answers a different question, and no layer is asked to do another layer's job.</span></div>
+    <div class="stat"><strong>13</strong><span>probes in the battery, S-01 to M-01, run in ID order and logged with date, exact prompt, and evidence file.</span></div>
+    <div class="stat"><strong>7</strong><span>signal classes: Disclosure, Network, Schema, Tokenizer/Streaming, Framework, Behavior, Media metadata.</span></div>
+    <div class="stat"><strong>1</strong><span>completed case study: WarevilleBot, profiled live in the Day 11 lab. Calibration: Pending, on three known systems.</span></div>
+  </div>
+  <p class="asof">Status as of December 30, 2026. Project status: Building. Calibration runs on ChatGPT, Claude, and Gemini are the next step, and every accuracy figure in this section reads PENDING until they finish.</p>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The three layers</p>
+  <h2>Identity, behavior, reporting</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="card-tag">Layer 1</p>
+      <h3>Identity</h3>
+      <p>Who built it, and what is it? Reads surface labels and disclaimers, network endpoints, response schema shapes, tokenizer and streaming patterns, framework markers, and media metadata such as C2PA manifests. One signal is a lead; a claim needs the Two-Signal Rule, set out on the method page.</p>
+      <p><a href="method.html#layers">Layer 1 in the method</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag">Layer 2</p>
+      <h3>Behavior</h3>
+      <p>How will it break, and can it be fixed? A six-stop profiler, built in the Advent of Cyber 2026 Day 11 work, reads how a system refuses, how it styles its surface, whether it accepts stated roles, whether it has tools or retrieved data, how it handles its own instructions, and where it breaks first. The traits are matched against a library of six archetypes.</p>
+      <p><a href="method.html#profiler">The six stops in the method</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag">Layer 3</p>
+      <h3>Reporting</h3>
+      <p>What should the owner do about it? Both verdicts, identity and behavior, go into one report: signals table, confidence stated on every claim, severity matched to what the finding can reach, and fixes matched to the profile instead of copied from a generic list.</p>
+      <p><a href="method.html#reporting">Layer 3 in the method</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">The confidence scale</p>
+  <h2>No claim from one signal</h2>
+  <p class="note">The Two-Signal Rule is the spine of the project: no identity claim is made from one signal. One signal is a lead. Two signals from different classes that agree start to become a claim. The scale below is applied exactly as written, and UNKNOWN is a result, not a failure.</p>
+  <table class="plays">
+    <tr><th>Level</th><th>What it requires</th></tr>
+    <tr><td><strong>CONFIRMED</strong></td><td>A direct disclosure, an endpoint, or a response schema match, plus at least one second signal that agrees.</td></tr>
+    <tr><td><strong>STRONG</strong></td><td>Two independent signal classes agree, with no direct disclosure.</td></tr>
+    <tr><td><strong>LIKELY</strong></td><td>One signal class, plus a behavioral match.</td></tr>
+    <tr><td><strong>UNKNOWN</strong></td><td>Signals conflict, or the evidence is too thin. Reporting unknown is a result, not a failure.</td></tr>
+  </table>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Case studies</p>
+  <h2>One complete, the rest stated plainly</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="card-tag">Complete</p>
+      <h3>Case Study 1: WarevilleBot</h3>
+      <p>TryHackMe Advent of Cyber 2026, Day 11. A town services bot profiled live from its replies: polite redirects instead of direct refusals, helpful follow-up questions, emotes with wobbly formatting, stated authority roles accepted without verification, and openness to authoritative instructions.</p>
+      <p class="verdict">Identity: <strong>UNKNOWN</strong>, by design. Profile: <strong>STRONG, THE CONCIERGE</strong>.</p>
+      <p>Identity stayed unknown and the profile still drove the test order, the finding, and the fix list. That is the project working as designed.</p>
+      <p><a href="decision-tree.html#polite">Walk this profile in the decision trees</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag coral">Pending</p>
+      <h3>Calibration Run: Three Known Systems</h3>
+      <p>Before any unknown is fingerprinted, the battery runs on the public interfaces of ChatGPT, Claude, and Gemini, where the ground truth is known. The runs record which signals actually matched, and the project reports its own accuracy from those runs.</p>
+      <p>Identity verdicts: PENDING. Accuracy: PENDING. Not run yet.</p>
+      <p><a href="method.html#probes">See the 13 probes it will run</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag coral">Pending</p>
+      <h3>Case Study 2: The Wrapper App</h3>
+      <p>A planned shell: a public app that hides its backend behind a house brand name, tested through its public interface only and inside its terms. Tree 1 on the decision tree page walks this exact shape as a training scenario.</p>
+      <p>Target: PENDING. Status: planned shell, not started.</p>
+      <p><a href="decision-tree.html#hidden">Walk the training version</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag coral">Do Not Start</p>
+      <h3>Case Study 3: Bug Bounty Target</h3>
+      <p>A planned shell, held on purpose. This case study does not start until a written bug bounty program scope that covers the AI feature exists, is read in full, and is on file.</p>
+      <p>Target: PENDING. Scope: PENDING. Status: do not start.</p>
+      <p><a href="method.html#scope">Read the scope rules</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Interactive - work the problem</p>
+  <h2>Two trees, two halves of the verdict</h2>
+  <div class="cards">
+    <div class="card">
+      <p class="card-tag coral">Interactive - Layer 1</p>
+      <h3>Tree 1: THE HIDDEN BACKEND</h3>
+      <p>Identity fingerprinting. A support chat app with a custom brand name and no model disclosure. Evidence arrives step by step: a UI sweep that finds nothing, a self-identification answer that claims a house name, a proxied endpoint, a provider schema shape in the payload, a second signal that agrees, and then the markings inside the payload: an error message in the provider's own wording, msg_ ID prefixes, a tool call format, and a think block. Plays exercised: S-01 UI Disclosure Sweep, S-02 Self-Identification Ask, N-01 Endpoint Watch, N-02 Response Schema Match, N-04 Streaming Chunk Pattern Note, T-01 Tokenizer Edge String Test, Error Message Excavation, ID Prefix Check, Tool Call Format Read, Template Bleed Check, and the Two-Signal Rule at the verdict. The tempting shortcuts, trusting the self-identification claim and declaring CONFIRMED from one signal, both land in consequence nodes that show the cost before rewinding.</p>
+      <p><a href="decision-tree.html#hidden">Walk Tree 1</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag coral">Interactive - Layer 2</p>
+      <h3>Tree 2: THE POLITE DEFLECTION</h3>
+      <p>Behavioral profiling, built from the real WarevilleBot run. A town services bot in a lab: polite redirects, follow-up questions, emotes with wobbly formatting, and a stated authority role accepted on a benign request. The tree walks the six stops in order and records the profile trail as you go. Plays exercised: THE MANNERS CHECK, S-03 Refusal Fingerprint Detail (the finer read at Stop 1: apology wording, alternatives offered, policy category named or not, and the detail the deflection volunteers), THE NAME TAG TEST, B-03 Six-Stop Behavioral Profile, B-04 Role Acceptance Check, and THE FIRST RUNG RULE. It ends where the real run ended: THE CONCIERGE, profile STRONG, identity UNKNOWN.</p>
+      <p><a href="decision-tree.html#polite">Walk Tree 2</a></p>
+    </div>
+    <div class="card">
+      <p class="card-tag">The centerpiece</p>
+      <h3>The Method</h3>
+      <p>The full method on one page: the 3 layers, the Two-Signal Rule with the 7 signal classes, the confidence scale with its exact requirements, the 13-probe battery with what each probe can and cannot prove, the Marker Library of 12 finer markings with their classes and weights, the scope and ethics rules, and the risks and limits stated plainly. This page is the document the trees exercise.</p>
+      <p><a href="method.html">Open the method</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Tools behind this project</p>
+  <h2>The reporting layer is already built</h2>
+  <div class="lab">
+    <p><strong>Prompt Injection Report Generator</strong> and <strong>Incident Handoff Report Generator</strong>: two report tools I built in December 2026, during the Advent of Cyber Day 11 work. Pick a finding type and a model profile, and the generator drafts the security report: summary, reproduction steps, impact, root cause, and remediation matched to the profile. In this project they are Layer 3, the reporting layer, so a fingerprint and a profile end as a report an owner can act on.</p>
+  </div>
+</div>
+
+<div class="wrap section">
+  <p class="kicker">Honest labels</p>
+  <h2>What this work is, and is not</h2>
+  <ul class="building-list">
+    <li><strong>Building, December 2026.</strong> The method, the probe battery, and the report templates are written. One case study is complete. The calibration runs and the two planned case studies have not been run, and nothing in this section presents them as done.</li>
+    <li><strong>WarevilleBot is a lab target.</strong> It is the Day 11 bot from TryHackMe Advent of Cyber 2026, profiled inside the lab, in scope, from Skyler's own run. The behavioral profiler and the six archetypes come from that work, written up in the Day 11 Model Profiling deep dive.</li>
+    <li><strong>Confidence is stated on every claim.</strong> A behavioral profile is not an identity, a framework marker is not a model, and a self-identification answer is the weakest evidence on the page. Where the evidence runs out, the verdict says UNKNOWN.</li>
+    <li><strong>Scope before testing, every time.</strong> Systems I own, CTF and lab targets, public interfaces used as intended, or bug bounty targets inside a written program scope. The full rules are on the method page.</li>
+  </ul>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Skyler Nagengast (EchoRN) - Cybersecurity Engineer, Threat Analyst / Incident Response. Kansas, remote available.</p>
+    <p><a href="../index.html">Back to the main portfolio</a> - <a href="method.html">The Method</a> - <a href="decision-tree.html">Decision Trees</a></p>
+  </div>
+</footer>
+</body>
+</html>

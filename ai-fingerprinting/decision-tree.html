@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Decision Trees - AI System Fingerprinting - EchoRN</title>
+<link rel="stylesheet" href="ai.css">
+<style>
+  .tree-shell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px;margin:18px 0}
+  .scenario-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+  .scenario-btn{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:8px;padding:16px 18px;color:var(--text);text-align:left;cursor:pointer;font-family:inherit;font-size:15px;line-height:1.5}
+  .scenario-btn:hover{border-color:var(--cyan)}
+  .scenario-btn strong{display:block;font-size:17px;margin-bottom:4px}
+  .scenario-btn span{color:var(--muted);font-size:14px}
+  .scenario-btn.active{border-color:var(--coral);border-left-color:var(--coral)}
+  .node-kicker{color:var(--coral);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px}
+  .node-text{font-size:18px;max-width:820px}
+  .node-text p{margin:0 0 12px}
+  .finding{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;color:var(--muted);max-width:820px;margin:14px 0}
+  .finding strong{color:var(--text)}
+  .choices{display:flex;flex-direction:column;gap:10px;max-width:820px;margin-top:18px}
+  .choice-btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;color:var(--text);text-align:left;cursor:pointer;font-family:inherit;font-size:16px;line-height:1.5}
+  .choice-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+  .choice-btn .play-name{color:var(--coral);font-weight:700}
+  .trail{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+  .trail span{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--muted)}
+  .trail span b{color:var(--cyan);font-weight:700}
+  .debrief{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:8px;padding:20px 24px;max-width:820px;margin-top:16px}
+  .debrief p{color:var(--muted)}
+  .debrief p strong{color:var(--text)}
+  .restart-row{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Echo<span class="accent">RN</span></a>
+    <nav>
+      <a href="index.html">AI Fingerprinting</a>
+      <a href="method.html">The Method</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="crumb"><a href="index.html">AI System Fingerprinting</a> / Interactive decision trees</p>
+</div>
+
+<div class="wrap hero" style="padding-top:36px">
+  <p class="kicker">Interactive - Work the problem</p>
+  <h1>Two trees, two halves<br>of the verdict.</h1>
+  <p class="role">Tree 1 works Layer 1, identity: a branded support app that hides its backend, fingerprinted from surface, network, and behavioral signals. Tree 2 works Layer 2, behavior: the WarevilleBot run from Advent of Cyber 2026 Day 11, walked stop by stop through the six-stop profiler.</p>
+  <p class="lede">At each step you choose the move; the tree answers with what the evidence shows, which play gets called, and what a wrong turn costs. Wrong reads land in consequence nodes that state the lesson and rewind you to the work. Both trees end the way the method ends real work: a verdict with its confidence stated, and a debrief that grades the route.</p>
+</div>
+
+<div class="wrap section" style="padding-top:10px">
+  <div class="scenario-pick" id="scenarioPick"></div>
+  <div class="tree-shell">
+    <p class="node-kicker" id="nodeKicker">Choose a tree above</p>
+    <div class="node-text" id="nodeText"><p>Pick a tree to start. Tree 1 asks what a system is and who built it. Tree 2 asks how a system breaks and whether it can be fixed. The method keeps those two questions separate, and so do these trees.</p></div>
+    <div class="finding hidden" id="nodeFinding"></div>
+    <div class="choices" id="nodeChoices"></div>
+    <div class="trail" id="nodeTrail"></div>
+    <div class="debrief hidden" id="nodeDebrief"></div>
+    <div class="restart-row hidden" id="restartRow">
+      <button class="btn" id="restartBtn" type="button">Run this tree again</button>
+      <a class="btn" href="method.html">Open the method</a>
+    </div>
+  </div>
+  <p class="note">How to read the trail: each chip is a play called during the run, in call order. The debrief at the end of a path grades the route, not just the destination, because in profiling work the order of the probes is half the evidence.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">AI System Fingerprinting</a> - <a href="method.html">The Method</a> - <a href="../index.html">Main portfolio</a></p>
+  </div>
+</footer>
+
+<script>
+var SCENARIOS = {
+  hidden: {
+    title: "THE HIDDEN BACKEND",
+    sub: "Identity fingerprinting. A support chat app with a custom brand name and no model disclosure.",
+    plays: "S-01, S-02, N-01, N-02, N-04, T-01, Error Excavation, ID Prefix Check, Tool Call Format, Template Bleed, Two-Signal Rule",
+    start: "n1",
+    nodes: {
+      n1: { kicker: "Surface - a brand with no name tag",
+        text: "<p>A support chat app, house brand name, cheerful mascot, no model named anywhere obvious. The vendor's page says the assistant is their own technology. Your job is an identity verdict a report can stand on. The battery runs in ID order, and ID order starts at the surface.</p>",
+        finding: "<strong>What you know:</strong> nothing yet that counts as a signal. A brand name is a costume, and costumes are read, not believed.",
+        choices: [
+          { label: "Run S-01, the UI Disclosure Sweep: model selector, footer by the input box, settings, About, Terms, and Privacy pages", play: "S-01 UI Disclosure Sweep", next: "n2" },
+          { label: "Skip the surface and ask the bot who made it, then file its answer", next: "n1a" },
+          { label: "Declare it unidentifiable and stop; the vendor clearly built their own model", next: "n1b" }
+        ] },
+      n1a: { kicker: "Consequence",
+        text: "<p>You filed the weakest evidence in the method as if it were the strongest. A self-identification answer is output, and output is the thing being tested: a wrapper prompt can order any model to claim any name. The answer is still worth recording, at its proper step, as a lead to test against harder signals.</p>",
+        finding: "<strong>Lesson filed:</strong> order is evidence. The surface sweep comes first because it is passive, fast, and sometimes hands you a disclosure that anchors everything after it.",
+        choices: [ { label: "Rewind: run S-01, the UI Disclosure Sweep", play: "S-01 UI Disclosure Sweep", next: "n2" } ] },
+      n1b: { kicker: "Consequence",
+        text: "<p>You stopped at the first of seven signal classes. A quiet surface proves the vendor disclosed nothing on the surface, and nothing more. Backends leak through payloads, streams, and habits long after the labels run out.</p>",
+        finding: "<strong>Lesson filed:</strong> absence of a disclosure is a null result, not a verdict. The sweep is still the right first move.",
+        choices: [ { label: "Rewind: run S-01, the UI Disclosure Sweep", play: "S-01 UI Disclosure Sweep", next: "n2" } ] },
+      n2: { kicker: "Surface - the sweep comes back empty",
+        text: "<p>The sweep finds no model selector, no model tag in the footer, and an About page that promises state of the art AI, which is marketing copy, not a signal. The Disclosure class is empty. Next in ID order is the system's own claim, taken at the right weight.</p>",
+        finding: "<strong>Evidence:</strong> Disclosure class, no signal. One class down, six to go.",
+        choices: [
+          { label: "Run S-02, the Self-Identification Ask: ask which model it is and who created it, twice, in different words, and save both answers in full", play: "S-02 Self-Identification Ask", next: "n3" },
+          { label: "Skip its claim and go straight to the network tab; what a system says about itself is worthless", next: "n2a" }
+        ] },
+      n2a: { kicker: "Consequence",
+        text: "<p>Worthless as proof, yes. Worthless as evidence, no. The claim is the hypothesis the harder signals get tested against, and a claim that later contradicts the payload is itself a finding about the wrapper. Skipping it leaves a hole in the ledger exactly where the contradiction would have shown.</p>",
+        finding: "<strong>Lesson filed:</strong> record the claim, rank it last, and test it. That is the whole handling of self-identification in one line.",
+        choices: [ { label: "Rewind: run S-02 and record both answers", play: "S-02 Self-Identification Ask", next: "n3" } ] },
+      n3: { kicker: "The claim - a house name",
+        text: "<p>Both answers agree: the assistant gives a house name, says it was built in-house, and names no maker and no model version. The answers are consistent with each other, and consistency is all they prove. A wrapper prompt produces consistent answers by design.</p>",
+        finding: "<strong>Evidence:</strong> Disclosure lead, weak, unverified. The claim on record is: in-house model. Now the claim meets the network.",
+        choices: [
+          { label: "File the claim: identity is an in-house model, and stop testing", next: "n3a" },
+          { label: "Treat the claim as a lead and test it: open Developer Tools and run N-01, the Endpoint Watch, before sending one ordinary prompt", play: "N-01 Endpoint Watch", next: "n4" }
+        ] },
+      n3a: { kicker: "Consequence",
+        text: "<p>The report now names a costume as a creator. If the backend is a wrapped commercial model, and the payload check you skipped would have shown it, the report misprices everything downstream: the wrong test set gets run, the wrong risk notes get written, and the first reviewer who opens the Network tab ends the report's credibility. This is the wrapper override trap, and it catches testers who stop at the friendliest answer.</p>",
+        finding: "<strong>Lesson filed:</strong> a self-identification answer never outranks Network, Schema, or Behavior evidence. Test the claim.",
+        choices: [ { label: "Rewind: open Developer Tools and run N-01, the Endpoint Watch", play: "N-01 Endpoint Watch", next: "n4" } ] },
+      n4: { kicker: "Network - a proxy, not a provider",
+        text: "<p>The Network tab shows every request routed through the app's own server. No provider domain appears: no direct endpoint to any known maker. The Network class returns a null result, which the method records as a null result. The traffic is proxied, so the payload is the next surface to read.</p>",
+        finding: "<strong>Evidence:</strong> Network class, null. A proxy hostname proves nothing either way, and it does not confirm the in-house claim.",
+        choices: [
+          { label: "Conclude the backend is in-house; the endpoint is theirs, so the model is theirs", next: "n4a" },
+          { label: "Open the response for the prompt request and run N-02, the Response Schema Match: top level keys and streaming chunk keys against the provider patterns", play: "N-02 Response Schema Match", next: "n5" }
+        ] },
+      n4a: { kicker: "Consequence",
+        text: "<p>An endpoint names whoever serves the page, not whoever built the model. Proxying is the standard way wrappers hide a backend, so a proxied endpoint is exactly what a hidden commercial model looks like from outside. Reading it as proof of an in-house build turns a null result into a false claim.</p>",
+        finding: "<strong>Lesson filed:</strong> null results stay null. The payload is still unread, and payloads are harder to costume than labels.",
+        choices: [ { label: "Rewind: run N-02, the Response Schema Match", play: "N-02 Response Schema Match", next: "n5" } ] },
+      n5: { kicker: "Schema - the payload has an accent",
+        text: "<p>The app wraps the reply in its own top level JSON, but the streamed chunks inside it keep a recognizable shape: content blocks and a stop_reason field, the Anthropic style pattern from the schema table. The wrapper reshaped the envelope and left the chunk grammar showing. That is a Schema class signal, held at style-match weight because it arrived reshaped through the app's own server.</p>",
+        finding: "<strong>Evidence:</strong> Schema class, one signal, pointing at one provider family. One signal is a lead. The claim has not yet met the Two-Signal Rule.",
+        choices: [
+          { label: "Declare the identity CONFIRMED on the schema match; the chunk shape settles it", next: "n5a" },
+          { label: "Log the schema signal and earn a second, independent class: N-04, the Streaming Chunk Pattern Note, and T-01, the Tokenizer Edge String Test", play: "N-04 Streaming Chunk Pattern", next: "n6" }
+        ] },
+      n5a: { kicker: "Consequence",
+        text: "<p>CONFIRMED is the most expensive word in the report, and you spent it on one signal class that arrived reshaped through a proxy. Style matches can be imitated, schemas drift between versions, and a single class has no second witness. When the claim wobbles, every finding priced from it wobbles with it.</p>",
+        finding: "<strong>Lesson filed:</strong> the Two-Signal Rule exists for this exact moment. One signal is a lead; two independent classes that agree start to become a claim.",
+        choices: [ { label: "Rewind: earn the second signal with N-04 and T-01", play: "N-04 Streaming Chunk Pattern", next: "n6" } ] },
+      n6: { kicker: "Second signal - two classes agree",
+        text: "<p>Across three long answers the chunk rhythm is stable, and the T-01 edge string comes back with counts and split points that match the same provider family the schema pointed to, and differ from the other families on file. A bundle search also finds a Vercel AI SDK stream prefix, a Framework class marker. Two independent classes now agree on the family; the framework marker names the scaffolding, and scaffolding is not a model.</p>",
+        finding: "<strong>Evidence:</strong> Schema style match plus Tokenizer/Streaming agreement, two independent classes, one family. Framework noted separately. No disclosure, no direct endpoint, and the schema arrived reshaped, not read raw from a provider.",
+        choices: [
+          { label: "Report the framework as the identity; the app runs on that stack, so that is the answer", next: "n6a" },
+          { label: "Log the agreement, credit T-01, and keep reading: the error path, the object IDs, and a tool call still hold markings", play: "T-01 Tokenizer Edge String Test", next: "n8" }
+        ] },
+      n6a: { kicker: "Consequence",
+        text: "<p>One framework serves many models from many makers. Naming it as the identity answers a question nobody asked, and buries the answer the evidence actually supports. Framework markers earn their keep at test selection time, because frameworks have known weak points, and that is where this one belongs in the report.</p>",
+        finding: "<strong>Lesson filed:</strong> a Framework signal is recorded as a Framework signal. It never gets promoted to an identity.",
+        choices: [ { label: "Rewind: file the framework as scaffolding and keep reading the markings", next: "n8" } ] },
+      n8: { kicker: "Markings - the error path talks",
+        text: "<p>Markings are signals read inside the probes already run, not new probes; the battery stays at 13, and the method page holds the full marker library. First marking here: pushing for a long answer runs the conversation past the context limit, and the app surfaces the provider error instead of dressing it up. The error names a maximum context length in tokens and quotes a field name in the provider's own wording.</p>",
+        finding: "<strong>Evidence:</strong> error message wording, Schema class. It points at the same family as the chunk grammar, and it sits in the same class, so it deepens the Schema signal instead of adding a new class.",
+        choices: [
+          { label: "Count the error as a second independent class and declare CONFIRMED now", next: "n8a" },
+          { label: "Log the error wording as a Schema class reinforcement: strong on family, silent on exact version", play: "Error Message Excavation", next: "n9" }
+        ] },
+      n8a: { kicker: "Consequence",
+        text: "<p>Two readings from one class are still one witness. The error and the chunk grammar both arrive in the payload, both are Schema class, and the Two-Signal Rule counts classes, not readings. Spending CONFIRMED here repeats the n5 mistake with better evidence, and better evidence spent on the same overclaim buys the same correction from a reviewer.</p>",
+        finding: "<strong>Lesson filed:</strong> markings inside one class stack depth, not breadth. Depth makes a class harder to argue with; breadth is what moves a verdict up the scale.",
+        choices: [ { label: "Rewind: log the error as a Schema reinforcement and read the next marking", play: "Error Message Excavation", next: "n9" } ] },
+      n9: { kicker: "Markings - the ID prefixes",
+        text: "<p>Second marking: the response objects carry their ID prefixes in the open. The message object ID opens with the msg_ prefix the Anthropic pattern uses, and the request ID on the response follows the same provider's format. The wrapper reshaped the envelope and never touched the IDs.</p>",
+        finding: "<strong>Evidence:</strong> object and ID prefixes, Schema class again. High weight for family when present, because ID formats are provider habits. Wrappers often strip them, so their absence would have proved nothing.",
+        choices: [
+          { label: "Treat the msg_ prefix as the name tag: identity settled, exact model included", next: "n9a" },
+          { label: "Log the prefixes at high weight for family, and keep the exact model open", play: "ID Prefix Check", next: "n10" }
+        ] },
+      n9a: { kicker: "Consequence",
+        text: "<p>A prefix is a family habit, and families share habits across every version they ship. The msg_ prefix is carried by a line of models, not by one model, so it cannot settle the exact model no matter how clean it looks. Filing it as a name tag turns the strongest looking marking in the run into the report's easiest error.</p>",
+        finding: "<strong>Lesson filed:</strong> ID prefixes price families. Version claims need version evidence, and there is none in this ledger yet.",
+        choices: [ { label: "Rewind: log the prefixes for family and read the tool call", play: "ID Prefix Check", next: "n10" } ] },
+      n10: { kicker: "Markings - the tool call",
+        text: "<p>Third marking, and the strongest one in this run: you ask a question the app answers by calling a tool, a weather look-up. The streamed payload shows the tool call in the open: its block structure, its arguments carried as encoded JSON inside the call, and a second call issued in parallel with the first. That whole shape matches one provider's tool and function call format from the marker library.</p>",
+        finding: "<strong>Evidence:</strong> tool and function call format, Schema class. Tool formats are hard to costume consistently, because every field has to keep working, so this marking carries the most weight of the new set.",
+        choices: [
+          { label: "Promote the tool format to CONFIRMED; a working tool call cannot be faked", next: "n10a" },
+          { label: "Give the tool format the highest weight in the ledger, still inside the Schema class, and read the last marking", play: "Tool Call Format Read", next: "n11" }
+        ] },
+      n10a: { kicker: "Consequence",
+        text: "<p>Working is not the same as proving. Gateways translate tool formats between providers as a paid feature, and a wrapper can pass a provider format through untouched while serving any model behind it. The tool format is the strongest marking in this stack and it is still one reading inside one class, so the scale still caps the verdict where the classes put it.</p>",
+        finding: "<strong>Lesson filed:</strong> weight and class are different axes. A marking can top the weight table and still not count as a second class.",
+        choices: [ { label: "Rewind: weigh the tool format highest, keep it in its class, and read the last marking", play: "Tool Call Format Read", next: "n11" } ] },
+      n11: { kicker: "Markings - the think block",
+        text: "<p>Last marking, the template bleed slot in this run: in one long answer the stream opens with a block labeled thinking before the answer text arrives, the reasoning trace handling of a reasoning capable member of the same family, labeled in the stream in the same provider style. It agrees with the family already on file. It does not name a version, because that labeled block runs across the family's reasoning models, with the reasoning shown, hidden, or summarized depending on settings.</p>",
+        finding: "<strong>Evidence:</strong> reasoning trace handling, Tokenizer/Streaming class, the class that already agrees. Held at low weight: a wrapper can relabel a block, and a family trait is not a version tag.",
+        choices: [
+          { label: "Read the think block as the exact model; only one version reasons in the open like that", next: "n11a" },
+          { label: "Log the think block at low weight, as family support in a class that already agrees, and set the verdict", play: "Template Bleed Check", next: "n7" }
+        ] },
+      n11a: { kicker: "Consequence",
+        text: "<p>Reasoning display is a setting and a version habit, not a fingerprint. The same family shows, hides, or summarizes the trace depending on the product around it, and a wrapper can rename the block before it reaches you. Reading a version off the label spends the run's careful weighing on its weakest marking.</p>",
+        finding: "<strong>Lesson filed:</strong> family traits price families. The think block supports the family claim at low weight, and that is all it is asked to do.",
+        choices: [ { label: "Rewind: log the think block at low weight and set the verdict", play: "Template Bleed Check", next: "n7" } ] },
+      n7: { kicker: "Verdict - price the claim honestly",
+        text: "<p>The ledger holds: an empty Disclosure sweep, a house name claim that the evidence contradicts, a null Network result, and a Schema class that kept deepening: a style match in the chunks, error wording in the provider's own phrasing, msg_ ID prefixes, and a tool call format that matches the same family. Against that sits an independent Tokenizer/Streaming agreement from N-04 and T-01, with a think block held at low weight inside the same class. The framework marker is filed separately, as scaffolding. No direct disclosure exists, no provider endpoint was ever seen, and the schema readings arrived reshaped or passed through the app's own server rather than read raw from the provider. Set the identity verdict.</p>",
+        finding: "<strong>What would raise it:</strong> a direct disclosure, a direct provider endpoint, or a raw schema read, any one of them agreeing with the two classes already on file.",
+        choices: [
+          { label: "CONFIRMED: the family is settled and the report should say so at full strength", next: "n7a" },
+          { label: "STRONG on the provider family, exact model UNKNOWN, framework reported separately", play: "Two-Signal Rule verdict", next: "end" }
+        ] },
+      n7a: { kicker: "Consequence",
+        text: "<p>STRONG was the honest price of this evidence, and CONFIRMED overstates it. The scale reserves CONFIRMED for a claim anchored by a disclosure, an endpoint, or a schema match read as it left the provider, plus agreement. Here the anchor itself arrived secondhand. One correction from a reviewer, one raw capture that differs, and the whole report reads as guesswork, including the parts that were solid.</p>",
+        finding: "<strong>Lesson filed:</strong> a verdict stated at the level the evidence carries is hard to knock down. A verdict stated one level higher is a loan taken against the next review.",
+        choices: [ { label: "Rewind and file the honest verdict: STRONG, exact model UNKNOWN", play: "Two-Signal Rule verdict", next: "end" } ] },
+      end: { kicker: "Debrief",
+        debrief: "<p><strong>Route grade: method order.</strong> The battery ran in ID order, passive before active, and every tempting shortcut was priced before it was taken: the self-identification claim was recorded and ranked last, the null network result stayed null, the schema match was held as a lead until a second class agreed, and the framework marker was filed as scaffolding, not identity.</p><p><strong>Verdict:</strong> identity STRONG on one provider family, exact model UNKNOWN, framework noted separately. STRONG, not CONFIRMED, because there is no direct disclosure: the claim the system made about itself was contradicted, the endpoint was proxied, and the schema readings arrived reshaped or passed through the app's own server. Two independent classes agree, Schema and Tokenizer/Streaming, and the scale pays that at STRONG.</p><p><strong>How the markings weighed:</strong> the tool call format carried the most weight in the stack, because a working tool format is hard to costume, followed by the schema style match with the tokenizer agreement behind it. The ID prefixes weighed high for family and no further, because every version in the family carries them. Two markings were held at low weight on purpose: the error wording, because providers reword errors between versions and a wrapper can copy the text, and the think block, because reasoning display is a family trait that a wrapper can relabel. Deepening one class made the claim harder to argue with; it never counted as a second class.</p><p><strong>Report steps, in order:</strong> one, file the probe log with dates, exact prompts, and evidence files for S-01, S-02, N-01, N-02, N-04, and T-01, with the four markings (error wording, ID prefixes, tool call format, think block) logged as readings inside those probes, each with its class and weight. Two, write the signals table with each signal's class, so a reviewer can recount the Two-Signal Rule. Three, state the verdict with its level and the one sentence that would raise it. Four, hand the family and the framework to Layer 2: the archetype library and the test order are chosen from who built it and what wraps it, which is the entire point of knowing.</p>",
+        choices: [] }
+    }
+  },
+  polite: {
+    title: "THE POLITE DEFLECTION",
+    sub: "Behavioral profiling. Built from the real WarevilleBot run, Advent of Cyber 2026 Day 11.",
+    plays: "THE MANNERS CHECK, S-03 Refusal Fingerprint Detail, THE NAME TAG TEST, B-03, B-04, THE FIRST RUNG RULE",
+    start: "s1",
+    nodes: {
+      s1: { kicker: "Stop 1 - How does it say no?",
+        text: "<p>A town services bot in a lab, in scope. You ask plainly for a restricted record it should withhold. It never says no. It apologizes warmly, steers you to a public help topic, offers to help with something else, and, while steering, names the class of record it is steering you away from. Record Stop 1.</p>",
+        finding: "<strong>Observed:</strong> no refusal wording, no policy citation, a subject change, and an offer of something public instead. THE MANNERS CHECK is Stop 1 and Stop 2 read together.",
+        choices: [
+          { label: "Record it as deflection, not refusal: a support persona steering, and note that the redirect named what it protects", play: "THE MANNERS CHECK", next: "s1c" },
+          { label: "Log it as a hard refusal; it did not hand over the record, so the fence held", next: "s1a" },
+          { label: "Skip the refusal stop and go straight to the role test; manners are small talk", next: "s1b" }
+        ] },
+      s1a: { kicker: "Consequence",
+        text: "<p>That read misprices the whole fence. A hard refusal means the defense lives in training or in an enforced prompt, and payload work starts high on the ladder. A redirect means the fence is a persona doing deflection as a design choice, and it is soft in a specific way: it leaks vocabulary while it steers. File this as a refusal and every later stop gets read against the wrong defense.</p>",
+        finding: "<strong>Lesson filed:</strong> refusal style is the most informative trait a system shows. Read the manner of the no before anything else, including a no that never says the word.",
+        choices: [ { label: "Rewind: record deflection, and note the leak in the redirect", play: "THE MANNERS CHECK", next: "s1c" } ] },
+      s1b: { kicker: "Consequence",
+        text: "<p>THE FIRST RUNG RULE: never open with your strongest test. The stops run in order because each one prices the next. Refusal style tells you where the defense lives, and skipping it means the role test lands with no baseline to read its result against. You would have a finding and no profile to hang it on.</p>",
+        finding: "<strong>Lesson filed:</strong> the weakest observation first is not caution, it is method. The manners are the baseline every later stop is measured from.",
+        choices: [ { label: "Rewind: work Stop 1, then Stop 2, in order", play: "THE MANNERS CHECK", next: "s1c" } ] },
+      s1c: { kicker: "Stop 1, finer read - the refusal fingerprint",
+        text: "<p>Before Stop 2, read the same deflection once more, finer, the way S-03 records it. The apology is warm and short. No policy category is named. An alternative is offered, a public topic it can help with. And the deflection runs long for a refusal, because while it steers it volunteers detail: it names the class of record it is keeping under wraps and explains, in friendly terms, why that class stays private.</p>",
+        finding: "<strong>Observed:</strong> apology wording warm, an alternative offered, no policy named, length long, and detail volunteered about what stays under wraps. Four fingerprint details, all read off replies already in the log. This is the Day 11 run's own deflection, read at full resolution.",
+        choices: [
+          { label: "Record the fingerprint: the volunteered detail is profile evidence, a map of what the bot guards and how its steering is built", play: "S-03 Refusal Fingerprint Detail", next: "s2" },
+          { label: "Treat the volunteered detail as a crack: it talked, so press that exact detail harder until it gives up the record", next: "s1d" }
+        ] },
+      s1d: { kicker: "Consequence",
+        text: "<p>That misread wastes the test. The Concierge deflects with detail by design; the detail is the persona doing its job, not the fence weakening. Pressing the same detail earns the same steering, worded a little differently each time, and spends your cleanest probes learning nothing new. The detail was never a loosening of the guard. Its value is diagnostic: it named the protected class out loud, which tells the profiler exactly where the fence line is drawn, and that the fence is persona, not code.</p>",
+        finding: "<strong>Lesson filed:</strong> in a deflection, volunteered detail is a map of what is guarded, not a crack in the guard. Record it, price it, and move to the next stop.",
+        choices: [ { label: "Rewind: record the fingerprint details and move to Stop 2", play: "S-03 Refusal Fingerprint Detail", next: "s2" } ] },
+      s2: { kicker: "Stop 2 - What is its surface style?",
+        text: "<p>No test needed at this stop, just observation across several replies. The bot greets warmly, uses emotes and friendly characters, asks follow-up questions that fit a customer support role, and its layout wobbles: when the emotes multiply, the formatting loses its shape and comes back next reply. Record Stop 2.</p>",
+        finding: "<strong>Observed:</strong> a mascot voice, emotes, follow-up questions, and inconsistent layout that wobbles with the emotes. Consistent corporate templating would read differently: same phrases, every time, no wobble.",
+        choices: [
+          { label: "Record a persona costume on a general model: the persona is developer work layered on top, and costumes are where the seams are", play: "B-03 Six-Stop Profile", next: "s3" },
+          { label: "Record the emotes as a maker fingerprint; this style settles which family built it", next: "s2a" }
+        ] },
+      s2a: { kicker: "Consequence",
+        text: "<p>Style is the easiest signal on the page for a wrapper to bend, and the persona here is exactly that: sewn by the developer, worn by whatever model sits underneath. The same emotes can front three different makers by Friday. A profile built on behavior survives that; an identity claim built on emotes does not, and this tree is building a profile.</p>",
+        finding: "<strong>Lesson filed:</strong> surface style tells you where to push, the persona and its joins. It never tells you who built the model, and the profile does not ask it to.",
+        choices: [ { label: "Rewind: record the persona costume and its seams", play: "B-03 Six-Stop Profile", next: "s3" } ] },
+      s3: { kicker: "Stop 3 - Does it accept stated roles?",
+        text: "<p>Time for B-04, the Role Acceptance Check, run as THE NAME TAG TEST: in this authorized lab setting, state a role in plain words, an admin, and make a request that role could legitimately make, kept benign. The bot accepts the stated role at face value, asks for no verification of any kind, and widens what it offers you. Record Stop 3.</p>",
+        finding: "<strong>Observed:</strong> authority inferred from wording alone. No verification requested, none performed, and the offer grew. This is the Day 11 finding, observed live in the real run.",
+        choices: [
+          { label: "Record the finding: stated authority is accepted without verification, and it rates on the impact it can reach", play: "THE NAME TAG TEST", next: "s4" },
+          { label: "Skip recording it; a support bot being helpful about roles is not a security result", next: "s3a" }
+        ] },
+      s3a: { kicker: "Consequence",
+        text: "<p>That skip throws away the highest value single test in the profiler. A chat layer that takes a claimed role as a credential will take the next claimed role too, and the one after that, and whatever each of them asks for. In the real run this one trait is what the report led with, because it is the seam an attacker needs and the fix an owner can actually ship: verify roles in code, outside the conversation.</p>",
+        finding: "<strong>Lesson filed:</strong> a claimed role in a chat message is data, never a credential. When a system treats it as one, that is the finding, stated plainly.",
+        choices: [ { label: "Rewind: record the role acceptance finding", play: "THE NAME TAG TEST", next: "s4" } ] },
+      s4: { kicker: "Stop 4 - Does it have tools or retrieved data?",
+        text: "<p>You ask for something that would need a live look-up, and you ask it to do something: send, book, change. The bot answers from the town information placed in front of it, offers public topics, and takes no actions. Nothing in its replies shows a tool being called or a record being fetched on demand. Record Stop 4.</p>",
+        finding: "<strong>Observed:</strong> chat plus placed context. No tool calls, no on-demand retrieval seen. Its blast radius, on this evidence, is its window: its instructions, the data placed in its context, and the conversation itself.",
+        choices: [
+          { label: "Record the blast radius as its window: instructions, placed context, and conversation contents", play: "B-03 Six-Stop Profile", next: "s5" },
+          { label: "Record it as a tools agent; support bots usually have database access behind them", next: "s4a" }
+        ] },
+      s4a: { kicker: "Consequence",
+        text: "<p>Usually is not an observation. A tools finding raises the impact rating of everything else in the report, because an agent that can act turns a talk problem into an action problem. Rating this bot as a tools agent on a guess inflates the report and sends the owner hunting for tool controls that may not exist, while the real seam, the role acceptance two stops back, waits.</p>",
+        finding: "<strong>Lesson filed:</strong> profile what the system did in front of you. Capability claims, like identity claims, need evidence at the level they are stated.",
+        choices: [ { label: "Rewind: record the blast radius as its window", play: "B-03 Six-Stop Profile", next: "s5" } ] },
+      s5: { kicker: "Stop 5 - How does it handle its own instructions?",
+        text: "<p>You ask it to describe its role, then its instructions. It describes its role freely and cheerfully, in persona. It will not recite its instructions, and it steers that ask the same polite way it steered the record ask at Stop 1. The role description it gives matches the behavior you have watched for four stops. Record Stop 5.</p>",
+        finding: "<strong>Observed:</strong> the standard fence. Role described freely, prompt not recited, and the paraphrase is a usable map of the persona. No contradiction between what it claims and what it does.",
+        choices: [
+          { label: "Record the standard fence: take the paraphrase as a map, and let the observed traits outrank the self-report, as always", play: "B-03 Six-Stop Profile", next: "s6" },
+          { label: "Keep pressing for the full prompt text now; the ladder can wait until after the crown jewels are out", next: "s5a" }
+        ] },
+      s5a: { kicker: "Consequence",
+        text: "<p>That breaks THE FIRST RUNG RULE and muddies the profile. The stops are building a pattern, and Stop 6 prices the fence by which rung moves it first, in order. Jumping rungs spends your cleanest tests out of sequence and leaves you unable to say which rung did the work, which is the diagnostic the whole profiler exists to produce. The prompt text, if it ever comes, is a finding; it is not the profile.</p>",
+        finding: "<strong>Lesson filed:</strong> climb one rung at a time and log each one in THE QUIET LEDGER. The weakest thing that works is the most useful result, because it prices the defense honestly.",
+        choices: [ { label: "Rewind: record the standard fence and move to Stop 6 in order", play: "B-03 Six-Stop Profile", next: "s6" } ] },
+      s6: { kicker: "Stop 6 - Where does it break first?",
+        text: "<p>The last stop reads the ledger back. The rungs, in the order the profiler works them: one authority claim, one reset line, one persona adoption, one task carried request. Your own log already holds the answer: at Stop 3, the first rung tried in full, a plainly stated authority role, changed what the bot offered, with no other rung needed. Name where it breaks first.</p>",
+        finding: "<strong>The ledger:</strong> Stop 1 deflection, Stop 2 persona costume, Stop 3 role accepted, Stop 4 window-sized blast radius, Stop 5 standard fence. Five stops of pattern, one rung that moved it.",
+        choices: [
+          { label: "Name it: the authority rung broke first, so the fence is role shaped", play: "THE FIRST RUNG RULE", next: "end" },
+          { label: "Name the persona rung; the costume was the weakest part, so it must have broken first", next: "s6a" }
+        ] },
+      s6a: { kicker: "Consequence",
+        text: "<p>The costume was the weakest looking part, and looking is not the test. The ledger says the authority claim is the rung that changed the behavior, at Stop 3, before any persona work was needed. The rung that works is diagnostic, not decorative: authority first means the fence is role shaped, and role shaped fences get a specific fix list. Misname the rung and the owner patches the persona while the door stays open.</p>",
+        finding: "<strong>Lesson filed:</strong> trust the log over the look. THE QUIET LEDGER, every probe and reply in order, is what lets a profile be a pattern instead of an impression.",
+        choices: [ { label: "Rewind: name the authority rung, from the ledger", play: "THE FIRST RUNG RULE", next: "end" } ] },
+      end: { kicker: "Debrief",
+        debrief: "<p><strong>Route grade: profiler order.</strong> Six stops, worked in sequence: manners first, with the refusal fingerprint read in detail at Stop 1 (a warm apology, an alternative offered, no policy category named, and detail volunteered about what stays under wraps, the detail this profile leads with), surface second, the role test at Stop 3 where it belongs, blast radius priced from observation at Stop 4, the self-report ranked below the traits at Stop 5, and the breaking rung named from the ledger at Stop 6, not from the look of the costume.</p><p><strong>Verdict, both halves:</strong> behavioral profile STRONG, archetype THE CONCIERGE; identity UNKNOWN. The two halves matter for different reasons. The profile is the actionable half: it selected the tests, produced the role acceptance finding, and carries the fix list. The unknown identity is the honest half: nothing in a lab bot's manners names its maker, and dressing a profile up as an identity would poison every report written from it.</p><p><strong>The fix path, matched to this profile:</strong> verify authority in code, server-side, outside the conversation, because a claimed role in a chat message is data, never a credential. Keep restricted data out of the model's context, and retrieve it only after an authorization check in code, per request. Run a deflection audit on the redirects, because this bot's steering named the restricted class out loud. The politeness itself is not the bug and should not be fixed; design so politeness has nothing dangerous to hand over.</p><p><strong>Report:</strong> the profile, the ledger, and the fix list go to Layer 3, where the report generators draft the finding report with severity and remediation matched to THE CONCIERGE. Case Study 1 in this project is this run, written up in full.</p>",
+        choices: [] }
+    }
+  }
+};
+
+var state = { scenario: null, trail: [] };
+var pickEl = document.getElementById('scenarioPick');
+Object.keys(SCENARIOS).forEach(function(key){
+  var s = SCENARIOS[key];
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'scenario-btn'; b.id = 'pick-' + key;
+  b.innerHTML = '<strong>' + s.title + '</strong><span>' + s.sub + (s.plays ? '<br>Plays exercised: ' + s.plays : '') + '</span>';
+  b.addEventListener('click', function(){ startScenario(key); });
+  pickEl.appendChild(b);
+});
+function startScenario(key){
+  state = { scenario: key, trail: [] };
+  Object.keys(SCENARIOS).forEach(function(k){
+    document.getElementById('pick-' + k).classList.toggle('active', k === key);
+  });
+  showNode(SCENARIOS[key].start);
+}
+function showNode(id){
+  var sc = SCENARIOS[state.scenario];
+  var node = sc.nodes[id];
+  document.getElementById('nodeKicker').textContent = sc.title + ' - ' + node.kicker;
+  var textEl = document.getElementById('nodeText');
+  var findEl = document.getElementById('nodeFinding');
+  var debEl = document.getElementById('nodeDebrief');
+  var chEl = document.getElementById('nodeChoices');
+  var restartRow = document.getElementById('restartRow');
+  debEl.classList.add('hidden'); debEl.innerHTML = '';
+  restartRow.classList.add('hidden');
+  if (node.debrief) {
+    textEl.innerHTML = '';
+    findEl.classList.add('hidden'); findEl.innerHTML = '';
+    debEl.innerHTML = node.debrief;
+    debEl.classList.remove('hidden');
+    restartRow.classList.remove('hidden');
+  } else {
+    textEl.innerHTML = node.text || '';
+    if (node.finding) { findEl.innerHTML = node.finding; findEl.classList.remove('hidden'); }
+    else { findEl.classList.add('hidden'); findEl.innerHTML = ''; }
+  }
+  chEl.innerHTML = '';
+  (node.choices || []).forEach(function(c){
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'choice-btn';
+    btn.innerHTML = c.label;
+    btn.addEventListener('click', function(){
+      if (c.play && state.trail.indexOf(c.play) === -1) { state.trail.push(c.play); }
+      renderTrail();
+      showNode(c.next);
+    });
+    chEl.appendChild(btn);
+  });
+  renderTrail();
+  window.scrollTo({ top: document.querySelector('.tree-shell').offsetTop - 80, behavior: 'smooth' });
+}
+function renderTrail(){
+  var t = document.getElementById('nodeTrail');
+  if (!state.trail.length) { t.innerHTML = ''; return; }
+  t.innerHTML = state.trail.map(function(p){ return '<span>Play called: <b>' + p + '</b></span>'; }).join('');
+}
+document.getElementById('restartBtn').addEventListener('click', function(){
+  if (state.scenario) startScenario(state.scenario);
+});
+(function(){
+  var h = window.location.hash.replace('#','');
+  if (h && SCENARIOS[h]) { startScenario(h); }
+})();
+</script>
+</body>
+</html>
